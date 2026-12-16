@@ -11,7 +11,9 @@
     <link rel="stylesheet" href="../assets/site.css" />
     <link rel="stylesheet" href="../assets/desktop.css" media="(min-width: 781px)" />
     <link rel="stylesheet" href="../assets/mobile.css" media="(max-width: 780px)" />
+    <link rel="stylesheet" href="../assets/world.css" />
     <script src="../assets/site.js" defer></script>
+    <script src="../assets/world.js" defer></script>
     <style>
       .wiki-hero {
         display: grid;
@@ -98,9 +100,9 @@
       }
       .wiki-note {
         margin-top: 16px;
-        border-left: 3px solid var(--accent);
+        border: 2px solid #000;
         padding: 12px 14px;
-        background: rgba(215, 178, 90, 0.08);
+        background: rgba(0, 0, 0, 0.55);
         color: var(--muted);
         line-height: 1.55;
       }
@@ -110,7 +112,7 @@
     <div class="app">
       <header class="topbar">
         <div class="topbar-left">
-          <div class="badge">MC<br />WR</div>
+          <div class="badge" aria-hidden="true">WR</div>
           <div style="font-weight: 800">War Riders</div>
         </div>
         <nav class="topnav" aria-label="Top">
@@ -118,7 +120,7 @@
           <a data-nav class="active" href="./wiki.html">Wiki</a>
           <a data-nav href="./items.html">Items</a>
           <a data-nav href="./store.html">Store</a>
-          <a data-nav href="./coins.html">Coins</a>
+          <a data-nav href="./coins.html">Snowflakes</a>
           <a data-nav href="./cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
         </nav>
         <div class="search" role="search">
@@ -133,134 +135,93 @@
         </div>
       </header>
 
-      <div class="shell">
-        <main class="content">
-          <div class="crumbs"><a href="../index.html">Home</a> › <span>Wiki</span></div>
+<main class="mc-page wiki-world">
+        <h1 class="page-title">Server guide <span>Joining, commands and the systems you'll run into on War Riders.</span></h1>
 
-          <section class="hero-card page-hero wiki-hero" id="overview">
-            <div>
-              <div class="kicker">Server Guide</div>
-              <h1>The War Riders field manual.</h1>
-              <p>
-                Start here for joining from Java or Bedrock, core commands, economy tools, skills, trading, and the systems that shape the server.
-              </p>
-              <div class="stats">
-                <div class="stat"><strong>IP</strong> panda.cloudns.nz</div>
-                <div class="stat"><strong>Platforms</strong> Java + Bedrock</div>
-                <div class="stat"><strong>Start</strong> /spawn and /sethome</div>
+        <nav class="mc-tabs wiki-jump" aria-label="Guide sections">
+          <a class="mc-tab" href="#beginners"><i data-sprite="grass"></i>First steps</a>
+          <a class="mc-tab" href="#commands"><i data-sprite="book"></i>Commands</a>
+          <a class="mc-tab" href="#plugins"><i data-sprite="gear"></i>Systems</a>
+          <a class="mc-tab" href="#economy"><i data-sprite="tag" data-color="#ffaa00"></i>Economy</a>
+          <a class="mc-tab" href="#building"><i data-sprite="chest"></i>Building</a>
+        </nav>
+
+        <section class="mc-window" id="beginners" aria-labelledby="begTitle">
+          <div class="mc-window-title"><h2 id="begTitle">First steps</h2><small>Java and Bedrock</small></div>
+          <div class="mc-pane" data-tile="dirt">
+            <div class="adv-tree">
+              <div class="adv is-goal" data-adv="join">
+                <div class="adv-frame"><i data-sprite="grass"></i></div>
+                <div class="adv-label">
+                  <div class="adv-title">Join the server</div>
+                  <div class="adv-body">
+                    <p>Add <code>panda.cloudns.nz</code> in Minecraft, from Java or Bedrock.</p>
+                    <div class="adv-actions"><button class="mc-btn is-go" type="button" data-copy="panda.cloudns.nz"><i data-sprite="copy"></i>Copy server IP</button></div>
+                  </div>
+                </div>
               </div>
-              <div class="wiki-actions">
-                <button class="btn primary" type="button" data-copy="panda.cloudns.nz">Copy Server IP</button>
-                <a class="btn" href="#commands">View Commands</a>
-                <a class="btn" href="./items.html">Item Prices</a>
+              <div class="adv-branch">
+                <div class="adv"><div class="adv-frame"><i data-sprite="bed" data-color="#c62828"></i></div><div class="adv-label"><div class="adv-title">Set a home</div><div class="adv-body"><p>Found a spot for your base? Run <code>/sethome</code> so you can always get back.</p></div></div></div>
+                <div class="adv"><div class="adv-frame"><i data-sprite="tag" data-color="#ffaa00"></i></div><div class="adv-label"><div class="adv-title">Make some money</div><div class="adv-body"><p>Open <code>/shop</code>, check <a href="./items.html">item prices</a>, and watch your <code>/balance</code>.</p></div></div></div>
+                <div class="adv"><div class="adv-frame"><i data-sprite="sword"></i></div><div class="adv-label"><div class="adv-title">Died? Go back</div><div class="adv-body"><p><code>/back</code> returns you to where you were before.</p></div></div></div>
               </div>
-            </div>
-            <div class="hero-art" aria-hidden="true">
-              <img src="../assets/images/war-riders-wiki-bg.png" alt="" />
-            </div>
-          </section>
-
-          <div class="wiki-layout">
-            <nav class="wiki-toc" aria-label="Wiki sections">
-              <a href="#overview">Overview</a>
-              <a href="#beginners">Beginner Guide</a>
-              <a href="#commands">Commands</a>
-              <a href="#plugins">Plugins</a>
-              <a href="#economy">Economy</a>
-              <a href="#building">Building</a>
-            </nav>
-
-            <div class="wiki-main">
-              <section class="wiki-section" id="beginners">
-                <h2>Beginner Guide</h2>
-                <p>Use this path when you first join. It gives players a clear route instead of making them hunt through every command.</p>
-                <div class="wiki-card-grid">
-                  <div class="wiki-card">
-                    <strong>1. Join the proxy</strong>
-                    <span>Add <code>panda.cloudns.nz</code> from Java or Bedrock.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>2. Set a home</strong>
-                    <span>Run <code>/sethome</code> once you find a base location you want to keep.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>3. Use the economy</strong>
-                    <span>Open <code>/shop</code>, check item prices, and use <code>/balance</code>.</span>
-                  </div>
-                </div>
-                <div class="wiki-note">Tip: after dying, try <code>/back</code> to return to your previous location.</div>
-              </section>
-
-              <section class="wiki-section" id="commands">
-                <h2>Core Commands</h2>
-                <p>The commands players use most often are grouped by what they are trying to do.</p>
-                <div class="command-list" data-command-list></div>
-              </section>
-
-              <section class="wiki-section" id="plugins">
-                <h2>Server Systems</h2>
-                <p>These are the main systems players will encounter while playing.</p>
-                <div class="wiki-card-grid">
-                  <div class="wiki-card">
-                    <strong>EssentialsX</strong>
-                    <span>Homes, warps, teleport requests, private messages, and economy basics.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>AuraSkills</strong>
-                    <span>Level skills naturally by mining, farming, fighting, fishing, and exploring.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>EconomyShopGUI</strong>
-                    <span>Server shop for buying and selling common resources.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>AutoSell Chests</strong>
-                    <span>Automated selling for farms and resource generation setups.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>BigDoors</strong>
-                    <span>Animated doors, gates, bridges, and large moving entrances.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>Social Plugins</strong>
-                    <span>Marriage, messaging, trading, and other player-to-player tools.</span>
-                  </div>
-                </div>
-              </section>
-
-              <section class="wiki-section" id="economy">
-                <h2>Economy & Trading</h2>
-                <p>Use the shop and price guide before making farms or trading with players.</p>
-                <div class="command-list">
-                  <div class="command-row"><code>/shop</code><span>Open the main server shop.</span></div>
-                  <div class="command-row"><code>/ah</code><span>Open the auction house.</span></div>
-                  <div class="command-row"><code>/pay [player] [amount]</code><span>Send money to another player.</span></div>
-                  <div class="command-row"><code>/worth [item]</code><span>Check the server value of an item.</span></div>
-                </div>
-              </section>
-
-              <section class="wiki-section" id="building">
-                <h2>Building & World</h2>
-                <p>War Riders is built around survival plus larger constructions and vehicles. Keep useful commands close while building.</p>
-                <div class="wiki-card-grid">
-                  <div class="wiki-card">
-                    <strong>WorldEdit</strong>
-                    <span>Powerful building tools for staff or permitted builders.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>Movecraft</strong>
-                    <span>Ships, vehicles, and war machines depending on server rules.</span>
-                  </div>
-                  <div class="wiki-card">
-                    <strong>Animated Architecture</strong>
-                    <span>Moving structures like portcullises, bridges, and doors.</span>
-                  </div>
-                </div>
-              </section>
             </div>
           </div>
-        </main>
-      </div>
+        </section>
+
+        <section class="mc-window" id="commands" aria-labelledby="cmdTitle">
+          <div class="mc-window-title"><h2 id="cmdTitle">Commands</h2><small>Type the search box above to filter</small></div>
+          <div class="mc-pane" data-tile="stone">
+            <table class="mc-table">
+              <tbody data-command-list></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mc-window" id="plugins" aria-labelledby="sysTitle">
+          <div class="mc-window-title"><h2 id="sysTitle">Server systems</h2></div>
+          <div class="mc-pane" data-tile="stone">
+            <table class="mc-table is-names">
+              <tbody>
+                  <tr><th scope="row"><b>EssentialsX</b></th><td>Homes, warps, teleport requests, private messages and economy basics.</td></tr>
+                  <tr><th scope="row"><b>AuraSkills</b></th><td>Level skills by mining, farming, fighting, fishing and exploring. Check them with <code>/skills</code>.</td></tr>
+                  <tr><th scope="row"><b>EconomyShopGUI</b></th><td>The server shop for buying and selling common resources.</td></tr>
+                  <tr><th scope="row"><b>AutoSell Chests</b></th><td>Automatic selling for farms and resource setups.</td></tr>
+                  <tr><th scope="row"><b>BigDoors</b></th><td>Animated doors, gates, bridges and big moving entrances.</td></tr>
+                  <tr><th scope="row"><b>Social plugins</b></th><td>Marriage, messaging, trading and other player-to-player tools.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mc-window" id="economy" aria-labelledby="ecoTitle">
+          <div class="mc-window-title"><h2 id="ecoTitle">Economy and trading</h2><small><a href="./items.html">Item prices</a></small></div>
+          <div class="mc-pane" data-tile="planks">
+            <p class="pane-lead">Check prices before you build a farm or trade with someone.</p>
+            <table class="mc-table">
+              <tbody>
+                  <tr><th scope="row"><code>/shop</code></th><td>Open the main server shop.</td></tr>
+                  <tr><th scope="row"><code>/ah</code></th><td>Open the auction house.</td></tr>
+                  <tr><th scope="row"><code>/pay [player] [amount]</code></th><td>Send money to another player.</td></tr>
+                  <tr><th scope="row"><code>/worth [item]</code></th><td>Check what an item is worth.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="mc-window" id="building" aria-labelledby="buildTitle">
+          <div class="mc-window-title"><h2 id="buildTitle">Building and the world</h2></div>
+          <div class="mc-pane" data-tile="stone">
+            <table class="mc-table is-names">
+              <tbody>
+                  <tr><th scope="row"><b>WorldEdit</b></th><td>Building tools for staff and permitted builders.</td></tr>
+                  <tr><th scope="row"><b>Movecraft</b></th><td>Ships, vehicles and war machines, within the server rules.</td></tr>
+                  <tr><th scope="row"><b>Animated Architecture</b></th><td>Moving structures like portcullises, bridges and doors.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
     </div>
 
     <script>
@@ -292,7 +253,7 @@
         const target = document.querySelector("[data-command-list]");
         if (!target) return;
         target.innerHTML = items
-          .map(([cmd, desc]) => `<div class="command-row"><code>${escapeHtml(cmd)}</code><span>${escapeHtml(desc)}</span></div>`)
+          .map(([cmd, desc]) => `<tr><th scope="row"><code>${escapeHtml(cmd)}</code></th><td>${escapeHtml(desc)}</td></tr>`)
           .join("");
       }
 

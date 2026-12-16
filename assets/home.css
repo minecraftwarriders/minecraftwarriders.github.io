@@ -1,0 +1,129 @@
+/* Home page: the Advancements window. */
+
+.home-title {
+  margin: 6px 0 22px;
+  font-family: var(--pixel);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 4px 4px 0 #3f3f3f;
+}
+.home-title span {
+  display: block;
+  margin-top: 12px;
+  font-family: var(--font-sans);
+  font-size: clamp(16px, 1.6vw, 19px);
+  font-weight: 700;
+  line-height: 1.45;
+  color: #e8e8e8;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+  max-width: 640px;
+}
+
+.home-page .mc-pane {
+  min-height: 520px;
+}
+.home-root {
+  grid-template-columns: 84px minmax(0, 640px);
+}
+.home-root .adv-frame {
+  width: 84px;
+  height: 84px;
+}
+.home-root .adv-frame svg {
+  width: 48px;
+  height: 48px;
+}
+.home-root .adv-title {
+  font-size: 22px;
+}
+.home-root ~ .adv-branch::before {
+  left: 39px;
+}
+.home-root ~ .adv-branch {
+  padding-left: 74px;
+}
+.adv-branch {
+  max-width: 760px;
+}
+a.adv:hover .adv-title {
+  color: var(--mc-yellow);
+}
+a.adv:hover .adv-frame {
+  border-color: #fff;
+}
+
+.home-more {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.home-link {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  text-decoration: none;
+  color: var(--mc-ink);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.home-link b {
+  display: block;
+  font-family: var(--pixel);
+  font-size: 20px;
+  font-weight: 600;
+  color: #222;
+}
+.home-link:hover b {
+  color: #000;
+  text-decoration: underline;
+}
+.home-link-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  background: #8b8b8b;
+  border: 2px solid #000;
+  box-shadow: inset 2px 2px 0 #c6c6c6, inset -2px -2px 0 #3f3f3f;
+}
+.home-link-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 780px) {
+  .home-title {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+  .home-title span {
+    display: none;
+  }
+  .home-page .mc-pane {
+    min-height: 0;
+  }
+  .home-root {
+    grid-template-columns: 60px minmax(0, 1fr);
+  }
+  .home-root .adv-frame {
+    width: 60px;
+    height: 60px;
+  }
+  .home-root .adv-frame svg {
+    width: 34px;
+    height: 34px;
+  }
+  .home-root ~ .adv-branch::before {
+    left: 26px;
+  }
+  .home-root ~ .adv-branch {
+    padding-left: 44px;
+  }
+  .home-more {
+    grid-template-columns: 1fr;
+  }
+}

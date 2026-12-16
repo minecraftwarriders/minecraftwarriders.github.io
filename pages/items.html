@@ -17,10 +17,12 @@
     <link rel="stylesheet" href="../assets/site.css">
     <link rel="stylesheet" href="../assets/desktop.css" media="(min-width: 781px)">
     <link rel="stylesheet" href="../assets/mobile.css" media="(max-width: 780px)">
+    <link rel="stylesheet" href="../assets/world.css" />
     
     <!-- Utilities -->
     <script src="../assets/utils.js?v=7"></script>
     <script src="../assets/site.js" defer></script>
+    <script src="../assets/world.js" defer></script>
     
     <style>
         /* Items page specific styles */
@@ -465,7 +467,7 @@
     <div class="app">
       <header class="topbar">
         <div class="topbar-left">
-          <div class="badge">MC<br/>WR</div>
+          <div class="badge" aria-hidden="true">WR</div>
           <div style="font-weight:800;">War Riders</div>
         </div>
         <nav class="topnav" aria-label="Top">
@@ -473,7 +475,7 @@
           <a data-nav href="./wiki.html">Wiki</a>
           <a data-nav class="active" href="./items.html">Items</a>
           <a data-nav href="./store.html">Store</a>
-          <a data-nav href="./coins.html">Coins</a>
+          <a data-nav href="./coins.html">Snowflakes</a>
           <a data-nav href="./cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
         </nav>
         <div class="search" role="search">
@@ -484,28 +486,14 @@
         <div class="topbar-right"><div class="avatar" aria-hidden="true"></div></div>
       </header>
 
-      <div class="shell">
-        <aside class="sidebar" aria-label="Sidebar">
-          <div class="section-title">Items</div>
-          <a class="side-link active" href="./items.html">Item Prices</a>
-          <a class="side-link" href="./wiki.html#commands">Commands</a>
-        </aside>
-
-        <main class="content">
-          <div class="crumbs"><a href="../index.html">Home</a> › <span>Items</span></div>
-
-          <section class="hero-card page-hero items-hero-card">
-            <div class="items-hero">
-              <div class="kicker">Server Market</div>
-              <h1>Know the value before you trade.</h1>
-              <p>Search buy and sell prices across the server economy. Built for farmers, miners, shopkeepers, and anyone planning the next big build.</p>
-              <div class="controls-panel">
-                <div class="ctl search">
-                  <span style="color:var(--muted);">Search</span>
-                  <input type="search" id="searchInput" placeholder="Search items..." />
-                </div>
-                <div class="ctl">
-                  <select id="categoryFilter">
+      <main class="mc-page items-world">
+          <h1 class="page-title">Item prices <span>What the server shop pays and charges. Check any item in-game with <code class="mc-cmd">/worth</code>.</span></h1>
+          <section class="mc-window" aria-labelledby="itemsTitle">
+            <div class="mc-window-title"><h2 id="itemsTitle">Server shop</h2><small id="itemsCount">Loading...</small></div>
+            <div class="items-controls">
+              <input type="search" id="searchInput" class="mc-search" placeholder="Search items" aria-label="Search items" autocomplete="off" />
+              <label class="items-select"><span class="sr-only">Category</span>
+              <select id="categoryFilter" class="mc-select">
                     <option value="">All</option>
                     <option value="automation">Automation</option>
                     <option value="blocks">Blocks</option>
@@ -524,30 +512,26 @@
                     <option value="spawners">Spawners</option>
                     <option value="workstations">Workstations</option>
                     <option value="z_everythingelse">Everything Else</option>
-                  </select>
-                </div>
-                <div class="ctl">
-                  <select id="sortSelect">
+                  </select></label>
+              <label class="items-select"><span class="sr-only">Sort</span>
+              <select id="sortSelect" class="mc-select">
                     <option value="name">Name A-Z</option>
                     <option value="buy-high">Buy high</option>
                     <option value="buy-low">Buy low</option>
                     <option value="sell-high">Sell high</option>
                     <option value="sell-low">Sell low</option>
-                  </select>
-                </div>
-              </div>
-              <div class="chip-row" id="categoryChips"></div>
-              <div class="items-count" id="itemsCount" style="margin-top:10px; color:var(--muted); font-size:12px;">Loading...</div>
+                  </select></label>
             </div>
-            <div class="hero-art" aria-hidden="true">
-              <img src="../assets/images/war-riders-items-bg.png" alt="" />
+            <div class="chip-row" id="categoryChips"></div>
+            <div class="mc-pane" data-tile="stone">
+              <table class="mc-table items-table">
+                <thead><tr><th scope="col">Item</th><th scope="col" class="num">Buy</th><th scope="col" class="num">Sell</th></tr></thead>
+                <tbody id="itemsGrid"></tbody>
+              </table>
+              <p class="empty-state" id="emptyState" style="display:none">No items match that search.</p>
             </div>
           </section>
-
-          <div class="items-grid" id="itemsGrid"></div>
-          <div class="empty-state" id="emptyState" style="display:none; text-align:center; color:var(--muted); padding:18px;">No items found</div>
         </main>
-      </div>
     </div>
 
     <script>
@@ -720,41 +704,18 @@
             const container = document.getElementById('itemsGrid');
             container.innerHTML = '';
             
-            filteredItems.forEach(item => {
-                const card = document.createElement('div');
-                card.className = `item-card ${item.special ? 'special-item' : ''}`;
-                
+            const price = (v) => (v === -1 ? '<span class="price-na">Not sold</span>' : '$' + v.toLocaleString());
+            container.innerHTML = filteredItems.map(item => {
                 const iconUrls = Array.isArray(item.iconUrls) ? item.iconUrls : [];
-                const iconHtml = iconUrls.length
-                    ? `<img class="item-icon-img" alt="${item.material} icon" loading="lazy" decoding="async" data-icon material="${item.material}" src="${iconUrls[0]}">`
-                    : '<span class="item-icon-fallback">Item</span>';
-
-                card.innerHTML = `
-                    <div class="item-header">
-                        <div class="item-icon">${iconHtml}</div>
-                        <div class="item-info">
-                            <div class="item-name">${item.name}</div>
-                            <div class="item-category">${item.category}</div>
-                        </div>
-                    </div>
-                    <div class="item-pricing">
-                        <div class="price-box buy">
-                            <div class="price-label">Buy Price</div>
-                            <div class="price-value ${item.buy === -1 ? 'price-unavailable' : ''}">
-                                ${item.buy === -1 ? 'N/A' : '$' + item.buy.toLocaleString()}
-                            </div>
-                        </div>
-                        <div class="price-box sell">
-                            <div class="price-label">Sell Price</div>
-                            <div class="price-value ${item.sell === -1 ? 'price-unavailable' : ''}">
-                                ${item.sell === -1 ? 'N/A' : '$' + item.sell.toLocaleString()}
-                            </div>
-                        </div>
-                    </div>
-                `;
-                
-                container.appendChild(card);
-            });
+                const icon = iconUrls.length
+                    ? `<img alt="" loading="lazy" decoding="async" data-icon material="${item.material}" src="${iconUrls[0]}">`
+                    : '';
+                return `<tr${item.special ? ' class="is-special"' : ''}>
+                    <th scope="row"><span class="slot">${icon}</span><span class="item-name">${item.name}<small>${item.category}</small></span></th>
+                    <td class="num buy">${price(item.buy)}</td>
+                    <td class="num sell">${price(item.sell)}</td>
+                </tr>`;
+            }).join('');
 
             wireUpIconFallback(container);
         }

@@ -5,234 +5,86 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Store - Minecraft War Riders</title>
     <meta property="og:title" content="Store - Minecraft War Riders" />
-    <meta property="og:description" content="Cosmetic-only store: ranks, particles, pets, and more." />
-    <meta
-      property="og:image"
-      content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      href="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png"
-    />
+    <meta property="og:description" content="Cosmetic-only winter store: trails, titles, pets and kill effects, unlocked with Snowflakes. No pay-to-win." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
     <link rel="stylesheet" href="../assets/site.css" />
     <link rel="stylesheet" href="../assets/desktop.css" media="(min-width: 781px)" />
     <link rel="stylesheet" href="../assets/mobile.css" media="(max-width: 780px)" />
+    <link rel="stylesheet" href="../assets/world.css" />
+    <link rel="stylesheet" href="../assets/shop.css" />
     <script src="../assets/site.js" defer></script>
-    <script src="../assets/store.js" defer></script>
-    <style>
-      /* Store page layout (reuses existing card styles) */
-      .store-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 16px;
-        margin-top: 16px;
-      }
-      .store-note {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.6;
-        margin-top: 10px;
-      }
-      #storeCheckoutNotice {
-        border: 1px solid currentColor;
-        border-radius: 4px;
-        padding: 11px 13px;
-        background: rgba(255, 255, 255, 0.035);
-      }
-      .store-controls {
-        margin-top: 14px;
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        align-items: center;
-      }
-      .store-controls .ctl {
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
-        padding: 12px 14px;
-        border-radius: 3px;
-        color: var(--text);
-        font: inherit;
-        font-size: 15px;
-        display: flex;
-        gap: 10px;
-        align-items: center;
-        min-width: 260px;
-        flex: 1;
-      }
-      .store-controls input {
-        flex: 1;
-        border: none;
-        outline: none;
-        background: transparent;
-        color: inherit;
-        font: inherit;
-        font-size: 15px;
-      }
-      .chip-row {
-        display: flex;
-        gap: 8px;
-        flex-wrap: wrap;
-        margin-top: 10px;
-      }
-      .chip {
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
-        color: var(--muted);
-        padding: 9px 12px;
-        border-radius: 3px;
-        font-size: 13px;
-        cursor: pointer;
-        user-select: none;
-        font-weight: 700;
-      }
-      .chip.active {
-        color: var(--text);
-        border-color: rgba(215, 178, 90, 0.28);
-        background: rgba(215, 178, 90, 0.14);
-      }
-      ul {
-        margin: 8px 0 0;
-        padding-left: 18px;
-      }
-      .checkout-form {
-        margin-top: 16px;
-        display: grid;
-        gap: 10px;
-      }
-      .checkout-form label {
-        font-size: 12px;
-        font-weight: 900;
-        color: var(--text);
-      }
-      .checkout-form input {
-        border: 1px solid var(--border);
-        background: rgba(255, 255, 255, 0.03);
-        border-radius: 3px;
-        color: var(--text);
-        font: inherit;
-        padding: 12px 14px;
-        outline: none;
-      }
-      .checkout-form input:focus {
-        border-color: rgba(215, 178, 90, 0.45);
-      }
-      .store-steps {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-      .store-step {
-        border: 1px solid var(--border);
-        border-radius: 4px;
-        padding: 16px;
-        background: rgba(255, 255, 255, 0.035);
-      }
-      .store-step strong {
-        display: block;
-        margin-bottom: 6px;
-        color: var(--accent2);
-      }
-      .store-step span {
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.55;
-      }
-      .trust-row {
-        display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
-        margin-top: 18px;
-      }
-    </style>
+    <script src="../assets/world.js" defer></script>
+    <script src="../assets/shop-config.js" defer></script>
+    <script src="../assets/shop-data.js" defer></script>
+    <script src="../assets/shop.js" defer></script>
   </head>
-  <body class="art-page store-page">
+  <body class="art-page store-page wr-shop">
     <div class="app">
       <header class="topbar">
         <div class="topbar-left">
-          <div class="badge">MC<br />WR</div>
-          <div style="font-weight: 800">War Riders</div>
+          <div class="badge" aria-hidden="true">WR</div>
+          <div>War Riders</div>
         </div>
         <nav class="topnav" aria-label="Top">
           <a data-nav href="../index.html">Home</a>
           <a data-nav href="./wiki.html">Wiki</a>
           <a data-nav href="./items.html">Items</a>
           <a data-nav class="active" href="./store.html">Store</a>
-          <a data-nav href="./coins.html">Coins</a>
+          <a data-nav href="./coins.html">Snowflakes</a>
         </nav>
-        <div class="search" role="search">
-          <span class="muted">Search</span>
-          <input id="globalSearch" type="search" placeholder="Search store..." autocomplete="off" />
-          <span class="kbd">Ctrl K</span>
-        </div>
-        <div class="topbar-right" style="margin-left:auto;">
+        <div class="topbar-right" style="margin-left: auto">
           <a class="btn" href="./cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
-          <button class="btn" type="button" data-copy="panda.cloudns.nz">
-            Copy IP <span class="kbd" data-copy-badge>IP</span>
-          </button>
+          <button class="btn" type="button" data-copy="panda.cloudns.nz">Copy IP</button>
         </div>
-        <div class="avatar" aria-hidden="true"></div>
       </header>
 
-      <div class="shell">
-        <aside class="sidebar" aria-label="Sidebar">
-          <div class="section-title">Store</div>
-          <a class="side-link active" href="./store.html">Cosmetics</a>
-          <a class="side-link" href="./coins.html">Coins</a>
-          <a class="side-link" href="./items.html">Item Prices</a>
-          <a class="side-link" href="./wiki.html">Commands</a>
-          <a class="side-link" href="../index.html">Home</a>
-        </aside>
+      <main class="mc-page">
+        <div class="shop-head">
+          <div>
+            <h1>Winter Store</h1>
+            <p>Holiday cosmetics, unlocked in-game with <code class="mc-cmd">/shop</code> and worn with <code class="mc-cmd">/cosmetics</code>.</p>
+          </div>
+          <div class="shop-head-actions">
+            <a class="mc-btn is-go" href="./coins.html"><i data-sprite="snowflake" data-color="#55ffff"></i>Get Snowflakes</a>
+            <a class="mc-btn is-discord" href="https://discord.gg/PpvEjsumfe" target="_blank" rel="noopener">Join the Discord</a>
+          </div>
+        </div>
 
-        <main class="content">
-          <div class="crumbs"><a href="../index.html">Home</a> › <span>Store</span></div>
+        <div class="shop-layout">
+          <div class="mc-stack">
+            <section id="catalogue" aria-labelledby="wrPaneTitle">
+              <div class="mc-tabs" id="wrTabs" role="tablist" aria-label="Cosmetic categories"></div>
+              <div class="mc-window">
+                <div class="mc-window-title"><h2 id="wrPaneTitle">All cosmetics</h2><small class="title-fair">Cosmetic only, no pay-to-win</small></div>
+                <div class="mc-pane" data-tile="snow">
+                  <div class="shop-toolbar">
+                    <p id="wrTabNote"></p>
+                    <input id="wrSearch" class="mc-search" type="search" placeholder="Search cosmetics" aria-label="Search cosmetics" autocomplete="off" />
+                  </div>
+                  <div class="shop-grid" id="wrGrid"></div>
+                </div>
+              </div>
+            </section>
 
-          <section class="hero-card page-hero store-hero">
-            <div>
-              <div class="kicker">Official Store</div>
-              <h1 id="storeTitle" data-static-title="true">Cosmetics forged for the server.</h1>
-              <p id="storeSub" data-static-subtitle="true">Trails, pets, hats, and chat tags for Java and Bedrock players. No gameplay advantages.</p>
-              <div class="trust-row">
-                <span class="pill good">COSMETIC ONLY</span>
-                <span class="pill">No P2W</span>
-                <span class="pill">Coin prices listed</span>
+            <section class="mc-window" aria-labelledby="bundlesTitle">
+              <div class="mc-window-title"><h2 id="bundlesTitle">Snowflake bundles</h2><small>You also earn Snowflakes by playing</small></div>
+              <div class="mc-pane" data-tile="stone">
+                <div class="bundle-grid" id="wrBundleStrip"></div>
               </div>
+            </section>
+          </div>
+          <aside class="shop-aside" aria-label="Cart">
+            <div class="mc-window" id="wrMiniCart"></div>
+            <div class="mc-window shop-ip">
+              <div class="mc-window-title"><h2>Server</h2></div>
+              <p class="shop-ip-text">panda.cloudns.nz</p>
+              <button class="mc-btn is-block" type="button" data-copy="panda.cloudns.nz"><i data-sprite="copy"></i>Copy IP</button>
             </div>
-            <div class="hero-art" aria-hidden="true">
-              <img src="../assets/images/war-riders-store-bg.png" alt="" />
-            </div>
-          </section>
-
-          <section class="section">
-            <div class="store-message">
-              <div>
-                <strong>How purchases work</strong>
-                <p>Choose a cosmetic, enter your exact Minecraft username, and pay. Once your order is confirmed, the cosmetic is added to your player automatically.</p>
-              </div>
-              <div class="store-message-actions">
-                <a class="btn" href="./coins.html">How coins work</a>
-                <a class="btn primary" href="./coins.html#buy-coins">Buy coins</a>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <div class="store-controls">
-              <div class="ctl">
-                <span style="color: var(--muted)">Search</span>
-                <input id="storeSearch" type="search" placeholder="Search cosmetics..." autocomplete="off" />
-              </div>
-            </div>
-            <div id="storeCats" class="chip-row" aria-label="Store categories"></div>
-            <div id="storeCheckoutNotice" class="store-note" style="display: none"></div>
-            <div id="storeError" class="store-note" style="color: var(--bad)"></div>
-            <div id="storeEmpty" class="store-note" style="display: none">No cosmetics match your search.</div>
-            <div class="store-grid" id="storeGrid"></div>
-          </section>
-        </main>
-      </div>
+          </aside>
+        </div>
+      </main>
     </div>
+    <div class="wr-cart-bar" id="wrCartBar" hidden></div>
   </body>
 </html>
-

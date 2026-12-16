@@ -1,169 +1,175 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Minecraft War Riders - Official Server Guide</title>
-    
-    <!-- Meta tags for social sharing -->
-    <meta property="og:title" content="Minecraft War Riders - Official Server Guide">
-    <meta property="og:description" content="The ultimate survival server experience with custom plugins, skills, economy, and more">
-    <meta property="og:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png">
-    <meta property="og:url" content="https://minecraftwarriders.github.io">
-    <meta property="og:type" content="website">
-    
-    <!-- Twitter Card tags -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Minecraft War Riders - Official Server Guide">
-    <meta name="twitter:description" content="The ultimate survival server experience">
-    <meta name="twitter:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png">
-    
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png">
-    
-    <link rel="stylesheet" href="./assets/site.css">
-    <link rel="stylesheet" href="./assets/desktop.css" media="(min-width: 781px)">
-    <link rel="stylesheet" href="./assets/mobile.css" media="(max-width: 780px)">
-</head>
-<body class="home-page">
+    <meta property="og:title" content="Minecraft War Riders - Official Server Guide" />
+    <meta property="og:description" content="Survival, BedWars and Elf Workshop on one network. Java and Bedrock. Join at panda.cloudns.nz." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
+    <meta property="og:url" content="https://minecraftwarriders.github.io" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Minecraft War Riders - Official Server Guide" />
+    <meta name="twitter:description" content="Survival, BedWars and Elf Workshop on one network. Join at panda.cloudns.nz." />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
+    <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
+    <link rel="stylesheet" href="./assets/site.css" />
+    <link rel="stylesheet" href="./assets/desktop.css" media="(min-width: 781px)" />
+    <link rel="stylesheet" href="./assets/mobile.css" media="(max-width: 780px)" />
+    <link rel="stylesheet" href="./assets/world.css" />
+    <link rel="stylesheet" href="./assets/home.css" />
+    <script src="./assets/site.js" defer></script>
+    <script src="./assets/world.js" defer></script>
+    <script src="./assets/home.js" defer></script>
+  </head>
+  <body class="home-page">
     <div class="app">
       <header class="topbar">
         <div class="topbar-left">
-          <div class="badge">MC<br/>WR</div>
-          <div style="font-weight:800;">War Riders</div>
+          <div class="badge" aria-hidden="true">WR</div>
+          <div>War Riders</div>
         </div>
         <nav class="topnav" aria-label="Top">
           <a data-nav class="active" href="./">Home</a>
           <a data-nav href="./pages/wiki.html">Wiki</a>
           <a data-nav href="./pages/items.html">Items</a>
           <a data-nav href="./pages/store.html">Store</a>
-          <a data-nav href="./pages/coins.html">Coins</a>
+          <a data-nav href="./pages/coins.html">Snowflakes</a>
           <a data-nav href="./pages/cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
         </nav>
-        <div class="topbar-right" style="margin-left:auto;">
-          <button class="btn" type="button" data-copy="panda.cloudns.nz">
-            Copy IP <span class="kbd" data-copy-badge>IP</span>
-          </button>
-          <a class="btn primary" href="./pages/store.html">Store</a>
+        <div class="topbar-right" style="margin-left: auto">
+          <button class="btn" type="button" data-copy="panda.cloudns.nz">Copy IP</button>
         </div>
-        <div class="avatar" aria-hidden="true"></div>
       </header>
 
-      <div class="shell">
-        <aside class="sidebar" aria-label="Sidebar">
-          <div class="section-title">Home</div>
-          <a class="side-link active" href="./">Server Guide</a>
-          <a class="side-link" href="./pages/wiki.html#beginners">Beginner's Guide</a>
-          <a class="side-link" href="./pages/wiki.html#commands">All Commands</a>
-          <a class="side-link" href="./pages/items.html">Item Prices</a>
-          <a class="side-link" href="./pages/store.html">Store (Cosmetics)</a>
-          <a class="side-link" href="./pages/coins.html">Coins</a>
-          <a class="side-link" href="./pages/cart.html">Cart</a>
-        </aside>
+      <main class="mc-page">
+        <h1 class="home-title">War Riders <span>Survival, BedWars and Elf Workshop on one network. Java and Bedrock.</span></h1>
 
-        <main class="content">
-          <div class="crumbs"><a href="./">Home</a> › <span>Server</span></div>
+        <div class="mc-tabs" role="tablist" aria-label="Game modes">
+          <button class="mc-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="tab-join" id="t-join" data-tab="join"><i data-sprite="grass"></i>Getting started</button>
+          <button class="mc-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-survival" id="t-survival" data-tab="survival"><i data-sprite="chest"></i>Survival</button>
+          <button class="mc-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-bedwars" id="t-bedwars" data-tab="bedwars"><i data-sprite="bed"></i>BedWars</button>
+          <button class="mc-tab" type="button" role="tab" aria-selected="false" aria-controls="tab-elf" id="t-elf" data-tab="elf"><i data-sprite="gear"></i>Elf Workshop</button>
+        </div>
 
-          <section class="hero-card home-hero">
-            <div class="home-hero-copy">
-              <div class="kicker">Cross-Platform Minecraft Server</div>
-              <h1>War Riders is survival with machines, markets, and kingdoms.</h1>
-              <p>Java and Bedrock players can join the same world, build together, learn the server systems, compare shop prices, and unlock cosmetic-only perks without pay-to-win advantages.</p>
-              <div class="platform-row" aria-label="Supported platforms">
-                <span>Java Edition</span>
-                <span>Bedrock compatible</span>
-                <span>Bungee + Paper network</span>
-              </div>
-              <div class="server-address">
-                <span>Server Address</span>
-                <strong>panda.cloudns.nz</strong>
-              </div>
-              <div class="stats">
-                <div class="stat"><strong>Server IP</strong> panda.cloudns.nz</div>
-                <div class="stat"><strong>Platforms</strong> Java + Bedrock</div>
-                <div class="stat"><strong>Store</strong> Cosmetic-only</div>
-              </div>
-              <div class="hero-actions">
-                <button class="btn primary" type="button" data-copy="panda.cloudns.nz">Copy Server IP</button>
-                <a class="btn" href="./pages/store.html">Open Store</a>
-                <a class="btn" href="./pages/wiki.html#beginners">Beginner Guide</a>
-              </div>
-            </div>
-            <div class="world-card" aria-hidden="true">
-              <div class="world-card-top">War Riders</div>
-              <div class="world-card-title">Java + Bedrock</div>
-              <div class="world-card-grid">
-                <span>Survival</span>
-                <span>Economy</span>
-                <span>Machines</span>
-                <span>Cosmetics</span>
-              </div>
-            </div>
-          </section>
+        <section class="mc-window">
+          <div class="mc-window-title"><h2 id="paneTitle">Advancements: Getting started</h2><small>panda.cloudns.nz</small></div>
 
-          <section class="section">
-            <div class="join-grid" aria-label="How to join">
-              <div class="join-step">
-                <div class="num">1</div>
-                <h3>Open Minecraft</h3>
-                <p>Join from Java or Bedrock. War Riders brings supported players into the same network.</p>
-              </div>
-              <div class="join-step">
-                <div class="num">2</div>
-                <h3>Add the server address</h3>
-                <p>Use <strong>panda.cloudns.nz</strong>. The copy buttons on this site put it on your clipboard.</p>
-              </div>
-              <div class="join-step">
-                <div class="num">3</div>
-                <h3>Start with the guide</h3>
-                <p>Set a home, open the shop, check prices, and learn the core commands as you play.</p>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
-            <div class="tile-grid">
-              <a class="tile" href="./pages/wiki.html" style="text-decoration:none; color:inherit;">
-                <div class="left">
-                  <div class="cmd">Learn the Server</div>
-                  <div class="desc">Commands, plugins, beginner guide, economy, skills, and server systems.</div>
+          <!-- Getting started -->
+          <div class="mc-pane" data-tile="dirt" role="tabpanel" id="tab-join" aria-labelledby="t-join">
+            <div class="adv-tree">
+              <div class="adv is-goal home-root" data-adv="join">
+                <div class="adv-frame"><i data-sprite="grass"></i></div>
+                <div class="adv-label">
+                  <div class="adv-title">Join War Riders</div>
+                  <div class="adv-body">
+                    <p>Add this server in Minecraft. Java and Bedrock players join the same network.</p>
+                    <div class="adv-ip">panda.cloudns.nz</div>
+                    <div class="adv-actions" style="margin-top: 12px">
+                      <button class="mc-btn is-go" type="button" data-copy="panda.cloudns.nz"><i data-sprite="copy"></i>Copy server IP</button>
+                      <a class="mc-btn is-discord" href="https://discord.gg/PpvEjsumfe" target="_blank" rel="noopener">Join the Discord</a>
+                    </div>
+                  </div>
                 </div>
-                <div class="chev">›</div>
-              </a>
-              <a class="tile" href="./pages/items.html" style="text-decoration:none; color:inherit;">
-                <div class="left">
-                  <div class="cmd">Check Item Prices</div>
-                  <div class="desc">Search buy/sell values before you farm, trade, or stock your shop.</div>
-                </div>
-                <div class="chev">›</div>
-              </a>
-              <a class="tile" href="./pages/store.html" style="text-decoration:none; color:inherit;">
-                <div class="left">
-                  <div class="cmd">Cosmetic Store</div>
-                  <div class="desc">Ranks, particles, pets, and visual perks delivered after payment.</div>
-                </div>
-                <div class="chev">›</div>
-              </a>
-            </div>
-          </section>
+              </div>
 
-          <section class="section">
-            <div class="feature-strip">
-              <div>
-                <span class="pill good">START HERE</span>
-                <h2>One world, more ways to join</h2>
-                <p>Copy the address, join from your platform, read the beginner guide, then use item prices and commands as you play.</p>
-              </div>
-              <div class="feature-actions">
-                <button class="btn primary" type="button" data-copy="panda.cloudns.nz">Copy panda.cloudns.nz</button>
-                <a class="btn" href="./pages/wiki.html#commands">View Commands</a>
+              <div class="adv-branch">
+                <div class="adv">
+                  <div class="adv-frame"><i data-sprite="sword" data-color="#55ffff"></i></div>
+                  <div class="adv-label">
+                    <div class="adv-title">Pick a mode</div>
+                    <div class="adv-body"><p>You land in the hub. Type <code>/play</code> to choose Survival, BedWars or Elf Workshop. The tabs above explain each one.</p></div>
+                  </div>
+                </div>
+                <div class="adv">
+                  <div class="adv-frame"><i data-sprite="bed"></i></div>
+                  <div class="adv-label">
+                    <div class="adv-title">A place to sleep</div>
+                    <div class="adv-body"><p>In Survival, stand where you want to live and type <code>/sethome</code>. <code>/back</code> returns you to where you last were.</p></div>
+                  </div>
+                </div>
+                <a class="adv" href="./pages/items.html">
+                  <div class="adv-frame"><i data-sprite="chest"></i></div>
+                  <div class="adv-label">
+                    <div class="adv-title">Know your prices</div>
+                    <div class="adv-body"><p>Look up what items buy and sell for before you farm or stock a shop. In-game: <code>/worth [item]</code>.</p></div>
+                  </div>
+                </a>
+                <a class="adv" href="./pages/wiki.html">
+                  <div class="adv-frame"><i data-sprite="book"></i></div>
+                  <div class="adv-label">
+                    <div class="adv-title">Read the guide</div>
+                    <div class="adv-body"><p>Every command, plugin and system on the server, with a beginner's guide.</p></div>
+                  </div>
+                </a>
+                <a class="adv is-challenge" href="./pages/store.html">
+                  <div class="adv-frame"><i data-sprite="snowflake" data-color="#55ffff"></i></div>
+                  <div class="adv-label">
+                    <div class="adv-title">Look festive</div>
+                    <div class="adv-body"><p>Winter trails, titles, pets and kill effects, bought in-game with Snowflakes. Cosmetic only, no pay-to-win.</p></div>
+                  </div>
+                </a>
               </div>
             </div>
-          </section>
-        </main>
-      </div>
+          </div>
+
+          <!-- Survival -->
+          <div class="mc-pane" data-tile="stone" role="tabpanel" id="tab-survival" aria-labelledby="t-survival" hidden>
+            <div class="adv-tree">
+              <div class="adv is-goal">
+                <div class="adv-frame"><i data-sprite="chest"></i></div>
+                <div class="adv-label">
+                  <div class="adv-title">Survival</div>
+                  <div class="adv-body"><p>Survival with machines, markets and kingdoms. Build, trade with other players and grow your base.</p></div>
+                </div>
+              </div>
+              <div class="adv-branch">
+                <div class="adv"><div class="adv-frame"><i data-sprite="bed"></i></div><div class="adv-label"><div class="adv-title">Set a home</div><div class="adv-body"><p><code>/sethome</code> saves your spot. <code>/back</code> takes you to your last location.</p></div></div></div>
+                <div class="adv"><div class="adv-frame"><i data-sprite="chest"></i></div><div class="adv-label"><div class="adv-title">Go shopping</div><div class="adv-body"><p><code>/shop</code> opens the shop and <code>/ah</code> the auction house. Check money with <code>/balance</code>.</p></div></div></div>
+                <div class="adv"><div class="adv-frame"><i data-sprite="copy" data-color="#ffaa00"></i></div><div class="adv-label"><div class="adv-title">Pay a friend</div><div class="adv-body"><p><code>/pay [player] [amount]</code> sends money. <code>/worth [item]</code> tells you what something sells for.</p></div></div></div>
+                <a class="adv" href="./pages/wiki.html#commands"><div class="adv-frame"><i data-sprite="book"></i></div><div class="adv-label"><div class="adv-title">All commands</div><div class="adv-body"><p>The full list is on the wiki.</p></div></div></a>
+              </div>
+            </div>
+          </div>
+
+          <!-- BedWars -->
+          <div class="mc-pane" data-tile="planks" role="tabpanel" id="tab-bedwars" aria-labelledby="t-bedwars" hidden>
+            <div class="adv-tree">
+              <div class="adv is-goal">
+                <div class="adv-frame"><i data-sprite="bed"></i></div>
+                <div class="adv-label">
+                  <div class="adv-title">BedWars</div>
+                  <div class="adv-body"><p>Teams on islands. While your bed stands, you respawn. Pick it from <code>/play</code> in the hub.</p></div>
+                </div>
+              </div>
+              <div class="adv-branch">
+                <div class="adv"><div class="adv-frame"><i data-sprite="chest"></i></div><div class="adv-label"><div class="adv-title">Gear up</div><div class="adv-body"><p>Collect resources on your island and spend them on blocks, weapons and armour.</p></div></div></div>
+                <div class="adv"><div class="adv-frame"><i data-sprite="bed"></i></div><div class="adv-label"><div class="adv-title">Guard your bed</div><div class="adv-body"><p>Wrap it in blocks. Once it breaks, your next death is your last.</p></div></div></div>
+                <div class="adv is-challenge"><div class="adv-frame"><i data-sprite="sword" data-color="#ff5555"></i></div><div class="adv-label"><div class="adv-title">Bed Bandit</div><div class="adv-body"><p>Break every other team's bed and be the last team standing.</p></div></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Elf Workshop -->
+          <div class="mc-pane" data-tile="snow" role="tabpanel" id="tab-elf" aria-labelledby="t-elf" hidden>
+            <div class="adv-tree">
+              <div class="adv is-goal">
+                <div class="adv-frame"><i data-sprite="gear"></i></div>
+                <div class="adv-label">
+                  <div class="adv-title">Elf Workshop</div>
+                  <div class="adv-body"><p>Build a toy factory for the holidays. Type <code>/play factory</code> from the hub.</p></div>
+                </div>
+              </div>
+              <div class="adv-branch">
+                <div class="adv"><div class="adv-frame"><i data-sprite="chest"></i></div><div class="adv-label"><div class="adv-title">First machine</div><div class="adv-body"><p>Buy machines from the shop item in your hotbar and place them on the glowing spots along the conveyor.</p></div></div></div>
+                <div class="adv"><div class="adv-frame"><i data-sprite="gear"></i></div><div class="adv-label"><div class="adv-title">Toy Sled</div><div class="adv-body"><p>Chain choppers, a sawmill and a toy bench. Every toy that reaches the sleigh chute earns money each second.</p></div></div></div>
+                <div class="adv is-challenge"><div class="adv-frame"><i data-sprite="star" data-color="#ffd84a"></i></div><div class="adv-label"><div class="adv-title">The elves never sleep</div><div class="adv-body"><p>Your workshop keeps earning while you're away. Come back to see what your elves made.</p></div></div></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
     </div>
-
-    <script src="./assets/site.js" defer></script>
-</body>
+  </body>
 </html>

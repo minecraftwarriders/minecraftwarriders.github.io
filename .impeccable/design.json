@@ -1,0 +1,668 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T21:17:39+00:00",
+  "title": "Design System: Minecraft War Riders",
+  "extensions": {
+    "colorMeta": {
+      "ground-dirt": {
+        "role": "neutral",
+        "displayName": "Ground Dirt",
+        "canonical": "#2b1e14",
+        "tonalRamp": [
+          "#31241b",
+          "#4e433b",
+          "#6b625b",
+          "#88817b",
+          "#a5a09c",
+          "#c2bfbc",
+          "#dddbd9",
+          "#f3f2f2"
+        ]
+      },
+      "gui-face": {
+        "role": "neutral",
+        "displayName": "GUI Face",
+        "canonical": "#c6c6c6",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "bevel-light": {
+        "role": "neutral",
+        "displayName": "Bevel Light",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "bevel-shadow": {
+        "role": "neutral",
+        "displayName": "Bevel Shadow",
+        "canonical": "#555555",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "gui-ink": {
+        "role": "neutral",
+        "displayName": "GUI Ink",
+        "canonical": "#3f3f3f",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "outline-black": {
+        "role": "neutral",
+        "displayName": "Outline Black",
+        "canonical": "#000000",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "pane-dark": {
+        "role": "neutral",
+        "displayName": "Pane Dark",
+        "canonical": "#1f1f1f",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "pane-dark-2": {
+        "role": "neutral",
+        "displayName": "Pane Dark 2",
+        "canonical": "#2a2a2a",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "label-black": {
+        "role": "neutral",
+        "displayName": "Label Black",
+        "canonical": "#101010",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "slot-grey": {
+        "role": "neutral",
+        "displayName": "Slot Grey",
+        "canonical": "#8b8b8b",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "stone-button": {
+        "role": "neutral",
+        "displayName": "Stone Button",
+        "canonical": "#6b6b6b",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "hover-blue": {
+        "role": "secondary",
+        "displayName": "Hover Blue",
+        "canonical": "#3d4486",
+        "tonalRamp": [
+          "#212448",
+          "#3b4281",
+          "#5b6199",
+          "#7b80ad",
+          "#9b9fc1",
+          "#bcbed5",
+          "#d9dbe7",
+          "#f2f2f7"
+        ]
+      },
+      "title-blue": {
+        "role": "primary",
+        "displayName": "Advancement Title Blue",
+        "canonical": "#2a5aa8",
+        "tonalRamp": [
+          "#13284b",
+          "#224987",
+          "#3c68af",
+          "#6285bf",
+          "#88a3cf",
+          "#afc1de",
+          "#d2dced",
+          "#eff3f8"
+        ]
+      },
+      "go-green": {
+        "role": "primary",
+        "displayName": "Go Green",
+        "canonical": "#2f6e1f",
+        "tonalRamp": [
+          "#142e0d",
+          "#245317",
+          "#3a762b",
+          "#619154",
+          "#87ac7e",
+          "#aec7a8",
+          "#d2dfce",
+          "#eff4ee"
+        ]
+      },
+      "discord-indigo": {
+        "role": "secondary",
+        "displayName": "Discord Indigo",
+        "canonical": "#3f48b0",
+        "tonalRamp": [
+          "#1f2357",
+          "#38409c",
+          "#575fba",
+          "#787ec7",
+          "#999ed5",
+          "#babde3",
+          "#d8daef",
+          "#f1f2f9"
+        ]
+      },
+      "done-amber": {
+        "role": "tertiary",
+        "displayName": "Done Amber",
+        "canonical": "#e3b53a",
+        "tonalRamp": [
+          "#30260c",
+          "#564516",
+          "#7c6320",
+          "#a28129",
+          "#c8a033",
+          "#e7be53",
+          "#f1db9f",
+          "#faf2dd"
+        ]
+      },
+      "done-title": {
+        "role": "tertiary",
+        "displayName": "Done Title",
+        "canonical": "#b07c10",
+        "tonalRamp": [
+          "#352505",
+          "#5f4309",
+          "#8a610d",
+          "#b27f15",
+          "#c59e4e",
+          "#d8be88",
+          "#e9dabc",
+          "#f7f2e7"
+        ]
+      },
+      "locked-grey": {
+        "role": "tertiary",
+        "displayName": "Locked Grey",
+        "canonical": "#4a4a4a",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "locked-title": {
+        "role": "tertiary",
+        "displayName": "Locked Title",
+        "canonical": "#5a1f1f",
+        "tonalRamp": [
+          "#4f1b1b",
+          "#6e3a3a",
+          "#865a5a",
+          "#9e7b7b",
+          "#b59b9b",
+          "#cdbbbb",
+          "#e3d9d9",
+          "#f5f1f1"
+        ]
+      },
+      "challenge-purple": {
+        "role": "tertiary",
+        "displayName": "Challenge Purple",
+        "canonical": "#6e4ea8",
+        "tonalRamp": [
+          "#2e2146",
+          "#533b7f",
+          "#7557ac",
+          "#9078bd",
+          "#ab99cd",
+          "#c7badd",
+          "#dfd8ec",
+          "#f4f1f8"
+        ]
+      },
+      "toast-charcoal": {
+        "role": "neutral",
+        "displayName": "Toast Charcoal",
+        "canonical": "#212121",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "text-light": {
+        "role": "neutral",
+        "displayName": "Text Light",
+        "canonical": "#f2f2f2",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Text Muted",
+        "canonical": "#c9c9c9",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "chat-yellow": {
+        "role": "tertiary",
+        "displayName": "Chat Yellow",
+        "canonical": "#ffff55",
+        "tonalRamp": [
+          "#28280d",
+          "#484818",
+          "#686823",
+          "#89892e",
+          "#a9a938",
+          "#c9c943",
+          "#e6e64d",
+          "#fefe55"
+        ]
+      },
+      "chat-gold": {
+        "role": "tertiary",
+        "displayName": "Chat Gold",
+        "canonical": "#ffaa00",
+        "tonalRamp": [
+          "#372500",
+          "#644300",
+          "#906000",
+          "#bd7e00",
+          "#e99b00",
+          "#ffbb32",
+          "#ffd98c",
+          "#fff1d6"
+        ]
+      },
+      "chat-green": {
+        "role": "tertiary",
+        "displayName": "Chat Green",
+        "canonical": "#55ff55",
+        "tonalRamp": [
+          "#102f10",
+          "#1c551c",
+          "#297b29",
+          "#36a136",
+          "#42c642",
+          "#4fec4f",
+          "#82ff82",
+          "#d2ffd2"
+        ]
+      },
+      "chat-aqua": {
+        "role": "tertiary",
+        "displayName": "Chat Aqua",
+        "canonical": "#55ffff",
+        "tonalRamp": [
+          "#0f2d2d",
+          "#1b5050",
+          "#277474",
+          "#339898",
+          "#3ebbbb",
+          "#4adfdf",
+          "#57ffff",
+          "#c3ffff"
+        ]
+      },
+      "chat-red": {
+        "role": "tertiary",
+        "displayName": "Chat Red",
+        "canonical": "#ff5555",
+        "tonalRamp": [
+          "#511b1b",
+          "#913030",
+          "#d14646",
+          "#ff6060",
+          "#ff8787",
+          "#ffaeae",
+          "#ffd2d2",
+          "#ffefef"
+        ]
+      },
+      "aqua-on-face": {
+        "role": "tertiary",
+        "displayName": "Aqua On Face",
+        "canonical": "#0b6f7a",
+        "tonalRamp": [
+          "#052f34",
+          "#08545d",
+          "#187781",
+          "#46929a",
+          "#73acb3",
+          "#a0c7cb",
+          "#cae0e2",
+          "#ecf4f5"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page name above the window, white with a hard 4px drop."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page name on Read pages (wiki, items)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Window title strips, home root frame title."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Advancement titles, buttons, tabs, chips."
+      },
+      "numeral": {
+        "displayName": "Numeral",
+        "purpose": "Snowflake amounts, totals, prices: big pixel digits."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "One-line intro under a display title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Frame bodies, tables, notes."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Server IP and commands."
+      }
+    },
+    "shadows": [
+      {
+        "name": "bevel-raised",
+        "value": "inset 2px 2px 0 #fff, inset -2px -2px 0 #555",
+        "purpose": "Windows, top bar, buttons, menus."
+      },
+      {
+        "name": "bevel-sunken",
+        "value": "inset 2px 2px 0 #373737, inset -2px -2px 0 #fff",
+        "purpose": "Panes and item slots."
+      },
+      {
+        "name": "bevel-pressed",
+        "value": "inset 2px 2px 0 #555, inset -2px -2px 0 #fff",
+        "purpose": "Button :active."
+      },
+      {
+        "name": "bevel-frame",
+        "value": "inset 3px 3px 0 #c6c6c6, inset -3px -3px 0 #3f3f3f",
+        "purpose": "Advancement frames."
+      },
+      {
+        "name": "toast-lift",
+        "value": "inset 2px 2px 0 #555, inset -2px -2px 0 #0a0a0a, 0 6px 14px rgba(0,0,0,0.4)",
+        "purpose": "Toast only; the one blurred shadow."
+      },
+      {
+        "name": "text-drop",
+        "value": "2px 2px 0 #3f3f3f",
+        "purpose": "Pixel labels on stone (text-shadow); display uses 4px 4px 0 #3f3f3f."
+      }
+    ],
+    "motion": [
+      {
+        "name": "toast-slide",
+        "value": "transform 0.38s cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Toast enters from the right and leaves the same way; none under reduced motion."
+      },
+      {
+        "name": "toast-dwell",
+        "value": "2600ms",
+        "purpose": "Time a toast stays before the next in the queue."
+      },
+      {
+        "name": "state-snap",
+        "value": "none",
+        "purpose": "Buttons, tabs and chips change state instantly, as in the game."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "780px"
+      },
+      {
+        "name": "store-single-column",
+        "value": "980px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Stone Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Default GUI button: stone face, raised bevel, pixel label; hover turns Minecraft blue with yellow text.",
+      "html": "<button class=\"ds-btn\">Copy IP</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 16px;border:2px solid #000;border-radius:0;background:#6b6b6b;color:#fff;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:18px;font-weight:600;text-shadow:2px 2px 0 #3f3f3f;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555;cursor:pointer;transition:none}.ds-btn:hover{background:#3d4486;color:#ffff55;border-color:#fff}.ds-btn:active{box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #fff}.ds-btn:focus-visible{outline:2px solid #ffff55;outline-offset:2px}"
+    },
+    {
+      "name": "Go Button",
+      "kind": "button",
+      "refersTo": "button-go",
+      "description": "The one primary action per context: copy the IP, add to cart.",
+      "html": "<button class=\"ds-btn-go\">Add to cart · $0.99</button>",
+      "css": ".ds-btn-go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 16px;border:2px solid #000;border-radius:0;background:#2f6e1f;color:#fff;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:18px;font-weight:600;text-shadow:2px 2px 0 #3f3f3f;box-shadow:inset 2px 2px 0 #7fd25f,inset -2px -2px 0 #1f4f14;cursor:pointer}.ds-btn-go:hover{background:#357a23;color:#ffff55;border-color:#fff}.ds-btn-go:focus-visible{outline:2px solid #ffff55;outline-offset:2px}"
+    },
+    {
+      "name": "Discord Button",
+      "kind": "button",
+      "refersTo": "button-discord",
+      "description": "Join the Discord, and the checkout stand-in while the store is closed.",
+      "html": "<a class=\"ds-btn-discord\" href=\"#\">Join the Discord</a>",
+      "css": ".ds-btn-discord{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:2px solid #000;background:#3f48b0;color:#fff;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:18px;font-weight:600;text-decoration:none;text-shadow:2px 2px 0 #3f3f3f;box-shadow:inset 2px 2px 0 #8d96ff,inset -2px -2px 0 #262c7a}.ds-btn-discord:hover{background:#4650c4;color:#ffff55;border-color:#fff}.ds-btn-discord:focus-visible{outline:2px solid #ffff55;outline-offset:2px}"
+    },
+    {
+      "name": "Window Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Tabs sitting on a window's top edge; the active tab merges into the grey face.",
+      "html": "<div class=\"ds-tabs\"><button class=\"ds-tab is-active\">Getting started</button><button class=\"ds-tab\">Survival</button><button class=\"ds-tab\">BedWars</button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px}.ds-tab{min-height:46px;padding:6px 14px 8px;border:2px solid #000;border-bottom:0;background:#6b6b6b;box-shadow:inset 2px 2px 0 #9a9a9a,inset -2px 0 0 #555;color:#fff;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:17px;font-weight:600;text-shadow:2px 2px 0 #3f3f3f;cursor:pointer}.ds-tab:hover{color:#ffff55}.ds-tab.is-active{background:#c6c6c6;color:#3f3f3f;text-shadow:none;box-shadow:inset 2px 2px 0 #fff,inset -2px 0 0 #555;padding-bottom:10px}.ds-tab:focus-visible{outline:2px solid #ffff55;outline-offset:2px}"
+    },
+    {
+      "name": "GUI Window with Pane",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "The page container: grey bevelled window with a pixel title strip and a sunken stone-tiled pane.",
+      "html": "<section class=\"ds-window\"><div class=\"ds-window-title\">Advancements: Getting started<small>panda.cloudns.nz</small></div><div class=\"ds-pane\">Frames go here.</div></section>",
+      "css": ".ds-window{background:#c6c6c6;border:2px solid #000;padding:10px 12px 12px;color:#3f3f3f;box-shadow:inset 2px 2px 0 #fff,inset -2px -2px 0 #555}.ds-window-title{display:flex;justify-content:space-between;align-items:baseline;margin:2px 4px 10px;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:22px;font-weight:600}.ds-window-title small{font-family:'Pixelify Sans',monospace;font-size:14px;font-weight:700;color:#444}.ds-pane{border:2px solid #000;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff;background:#3b3b3b;color:#f2f2f2;padding:24px;font-family:'Pixelify Sans',monospace}"
+    },
+    {
+      "name": "Advancement Frame",
+      "kind": "custom",
+      "refersTo": "adv-title",
+      "description": "Signature content unit: frame tile (task/goal/challenge) over a blue-titled black label; done and locked states recolour frame and title.",
+      "html": "<div class=\"ds-adv\"><div class=\"ds-adv-frame\"><svg viewBox=\"0 0 9 9\" shape-rendering=\"crispEdges\"><rect x=\"4\" y=\"0\" width=\"1\" height=\"9\" fill=\"#55ffff\"/><rect x=\"0\" y=\"4\" width=\"9\" height=\"1\" fill=\"#55ffff\"/><rect x=\"4\" y=\"3\" width=\"1\" height=\"3\" fill=\"#fff\"/></svg></div><div class=\"ds-adv-label\"><div class=\"ds-adv-title\">Pick a mode</div><div class=\"ds-adv-body\">Type <code>/play</code> to choose a mode.</div></div></div><div class=\"ds-adv is-done\"><div class=\"ds-adv-frame\"></div><div class=\"ds-adv-label\"><div class=\"ds-adv-title\">Join War Riders</div><div class=\"ds-adv-body\">Copied the server IP.</div></div></div>",
+      "css": ".ds-adv{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:start;margin-bottom:16px;background:#3b3b3b;padding:8px}.ds-adv-frame{position:relative;z-index:1;width:64px;height:64px;display:grid;place-items:center;background:#8b8b8b;border:3px solid #000;box-shadow:inset 3px 3px 0 #c6c6c6,inset -3px -3px 0 #3f3f3f;box-sizing:border-box}.ds-adv-frame svg{width:36px;height:36px}.ds-adv-label{margin:8px 0 0 -6px;border:2px solid #000;background:#101010}.ds-adv-title{padding:6px 10px 6px 16px;background:#2a5aa8;box-shadow:inset 0 2px 0 #5b8ad8,inset 0 -2px 0 #173a73;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:18px;font-weight:600;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.55)}.ds-adv-body{padding:8px 10px 10px 16px;font-family:'Pixelify Sans',monospace;font-size:15px;line-height:1.5;color:#c9c9c9}.ds-adv-body code{font-family:'JetBrains Mono',monospace;padding:1px 6px;background:#000;color:#ffff55}.ds-adv.is-done .ds-adv-frame{background:#e3b53a;box-shadow:inset 3px 3px 0 #fff3a8,inset -3px -3px 0 #8a6510}.ds-adv.is-done .ds-adv-title{background:#b07c10;box-shadow:inset 0 2px 0 #e6b84a,inset 0 -2px 0 #6b4a05}"
+    },
+    {
+      "name": "Advancement Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "'Advancement Made!' toast: slides in from the right, 2.6s, queued.",
+      "html": "<div class=\"ds-toast\"><span class=\"ds-toast-icon\"></span><span><b>Advancement Made!</b><span>Copied the server IP</span></span></div>",
+      "css": ".ds-toast{display:flex;align-items:center;gap:12px;width:300px;padding:10px 14px;background:#212121;border:2px solid #000;border-radius:6px;box-shadow:inset 2px 2px 0 #555,inset -2px -2px 0 #0a0a0a,0 6px 14px rgba(0,0,0,.4)}.ds-toast-icon{width:32px;height:32px;background:#8b8b8b;flex:0 0 auto}.ds-toast b{display:block;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:17px;color:#ffff55}.ds-toast span span{color:#fff;font-family:'Pixelify Sans',monospace;font-size:14px}"
+    },
+    {
+      "name": "Item Slot",
+      "kind": "custom",
+      "refersTo": "slot",
+      "description": "Sunken inventory slot holding a sprite and a pixel count.",
+      "html": "<span class=\"ds-slot\"><b>3</b></span>",
+      "css": ".ds-slot{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;background:#8b8b8b;box-shadow:inset 2px 2px 0 #373737,inset -2px -2px 0 #fff}.ds-slot b{position:absolute;right:3px;bottom:0;font-family:var(--pixel, 'Pixelify Sans', monospace);font-size:15px;color:#fff;text-shadow:2px 2px 0 #3f3f3f}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Black field with a grey outline; turns white on focus.",
+      "html": "<input class=\"ds-search\" placeholder=\"Search cosmetics\">",
+      "css": ".ds-search{min-height:40px;width:260px;padding:6px 10px;border:2px solid #a0a0a0;border-radius:0;background:#000;color:#fff;font-family:'Pixelify Sans',monospace;font-size:15px}.ds-search::placeholder{color:#9a9a9a}.ds-search:focus{outline:none;border-color:#fff}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Advancements Screen",
+    "overview": "Every page is a Minecraft GUI window sitting on a tiled block backdrop. The site does not borrow Minecraft as decoration; it is built from the game's own interface parts: the light-grey bevelled window, the tabs that sit on top of it, the dark tiled pane inside, the advancement frames joined by white connector lines, the item slot, the stone button, and the \"Advancement Made!\" toast that slides in from the right. Joining the server is literally the root of an advancement tree; copying the IP marks that frame done and pops a toast.\n\nThe density is game-UI density: hard 2px black outlines, inset bevels, pixel-drawn 9x9 sprites, and no soft surfaces. Pixelify Sans carries every name, label, number and button; Manrope carries the sentences, so the pages stay readable on a phone mid-session. Colour is mostly greys, dirt, stone and snow. The bright Minecraft chat colours appear only to say something about state.\n\nThe look was the owner's pick (\"Advancements Screen\", seed 99a6214b30448c75). It explicitly replaced the dark-glass hero and feature-card grid that most server sites ship.",
+    "keyCharacteristics": [
+      "Block-tile ground (dirt on most pages) darkened to about 72% black, tiles at 64px, pixelated.",
+      "One window per job: bevelled #c6c6c6 face, 2px black outline, Pixelify title strip, dark tiled pane inside.",
+      "Advancement frames (task square, goal rounded, challenge spiky) with a blue title bar and black body as the universal content unit.",
+      "Pixel sprites drawn in code, never icon fonts or emoji.",
+      "Chat colours as state only.",
+      "Square corners everywhere except the goal frame and the toast."
+    ],
+    "rules": [
+      {
+        "name": "The Chat Colour Rule",
+        "body": "Yellow, aqua, green and red are state, never decoration: yellow for buy and for what you type, aqua for Snowflakes, green for sell and gains, red for locked. If a chat colour is on screen, it must answer \"what is this\" or \"can I have it\".",
+        "section": "colors"
+      },
+      {
+        "name": "The Aqua Is Money Rule",
+        "body": "Aqua means Snowflakes. Any Snowflake amount is aqua Pixelify digits behind the snowflake sprite; nothing else on a page is aqua except links inside frame bodies.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pixel Prints, Manrope Speaks Rule",
+        "body": "Pixelify Sans is for anything the game would render as a GUI string: names, labels, numbers, buttons. Any sentence is Manrope.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hard Drop Rule",
+        "body": "Text shadows are Minecraft's: an offset copy with zero blur (2px on labels, 4px on display). No blurred glows.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bevel Not Blur Rule",
+        "body": "Raised and sunken are shown with 2px (3px on frames) inset bevels. A blurred drop shadow appears only on the toast.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every new page inside a window on the tiled ground: display title, tab row, window, tiled pane.",
+      "**Do** express content as advancement frames; choose task, goal or challenge by weight, and done or locked by state.",
+      "**Do** draw new icons as 9x9 sprites in `world.js` and place them with `data-sprite`.",
+      "**Do** use 2px black outlines and 2px inset bevels (raised white/#555, sunken #373737/white) on every GUI surface.",
+      "**Do** keep chat colours to state: yellow buy and commands, aqua Snowflakes, green sell and gains, red locked.",
+      "**Do** set names, labels, buttons and numbers in Pixelify Sans, sentences in Manrope, IP and commands in JetBrains Mono.",
+      "**Do** keep hover and press states instant (no transition) except the toast slide.",
+      "**Do** keep \"Cosmetic only, no pay-to-win\" visible in the store window."
+    ],
+    "donts": [
+      "**Don't** round corners other than the goal frame (18px) and the toast (6px).",
+      "**Don't** use blurred box shadows, glass, smooth gradients or glows (hard-stop fills like the challenge frame's corner bevel are fine); depth is bevel and outline.",
+      "**Don't** use chat colours as decoration or brand fill.",
+      "**Don't** set paragraphs in Pixelify Sans.",
+      "**Don't** use emoji, icon fonts or text glyphs as icons; draw a sprite.",
+      "**Don't** bring back the dark-glass hero or a feature-card grid."
+    ]
+  }
+}
