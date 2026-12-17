@@ -7,7 +7,7 @@ related_targets: ["index.html","pages/coins.html","pages/cart.html","pages/wiki.
 
 Scope: the whole War Riders website (index, wiki, items, store, coins/Snowflakes, cart). Mode: Persuade for home and store; wiki and items are Read surfaces inside the same world.
 Audience: new players deciding to join, current players looking things up on phones, Discord friends. Action: copy the IP and join; look up a command or price; add a Snowflake bundle.
-Constraints: static GitHub Pages, no build step; cosmetic only/no P2W visible on store; CHECKOUT_URL stays the only payment hook; no invented stats.
+Constraints: static GitHub Pages, no build step; cosmetic only/no P2W visible on store; TEBEX_STORE_URL stays the only payment hook; no invented stats.
 
 ## Direction contract
 THESIS: Joining War Riders is an advancement tree. The site is Minecraft's Advancements screen: tabbed panels over a tiled block backdrop, frames joined by connector lines, "Advancement Made!" toasts. It refuses the dark-glass hero + feature-card grid every server site ships.

@@ -27,7 +27,7 @@ Undecided. The owner says some of the server's games are unique but has not sett
 
 ## Capabilities and Constraints
 - Store: Snowflake bundles for real money (6 fixed bundles, prices in `assets/shop-data.js`); cosmetics bought in-game with Snowflakes only. Snowflakes can also be earned by playing.
-- Checkout is a single config constant `CHECKOUT_URL` in `assets/shop-config.js`; empty means "Store opening soon, join the Discord". Likely provider later: Tebex. Never wire a payment that does not deliver.
+- Checkout is a single config constant `TEBEX_STORE_URL` in `assets/shop-config.js`; empty means "Store opening soon, join the Discord". Provider: Tebex (per-bundle packageId in shop-data.js). Never wire a payment that does not deliver.
 - Old Stripe backend (`store-api/`, `paper-store-bridge/`) is unused; its future is undecided.
 
 ## Brand Commitments

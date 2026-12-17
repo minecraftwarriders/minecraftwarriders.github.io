@@ -51,13 +51,23 @@
       { usd: 0, flakes: 0, count: 0 }
     );
 
-  /* ---------- checkout button (the only payment hook) ---------- */
-  const checkoutReady = () => typeof CONFIG.CHECKOUT_URL === "string" && /^https:\/\//.test(CONFIG.CHECKOUT_URL.trim());
+  /* ---------- checkout (Tebex is the only payment hook) ---------- */
+  const tebexBase = () => {
+    const u = typeof CONFIG.TEBEX_STORE_URL === "string" ? CONFIG.TEBEX_STORE_URL.trim().replace(/\/+$/, "") : "";
+    return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : "";
+  };
+  const checkoutReady = () => tebexBase() !== "";
+  const buyUrl = (b) => {
+    const base = tebexBase();
+    if (!base) return "";
+    const id = String(b.packageId || "").trim();
+    return /^\d+$/.test(id) ? `${base}/package/${id}` : base;
+  };
   function checkoutButtonHtml() {
     if (!checkoutReady()) {
       return `<a class="mc-btn is-discord is-block" href="${esc(CONFIG.DISCORD_URL)}" target="_blank" rel="noopener">Store opening soon, join the Discord</a>`;
     }
-    return `<a class="mc-btn is-go is-block" href="${esc(CONFIG.CHECKOUT_URL.trim())}" rel="noopener">Checkout</a>`;
+    return `<a class="mc-btn is-go is-block" href="${esc(tebexBase())}" rel="noopener">Checkout on Tebex</a>`;
   }
   const qtyHtml = (b, qty) => `
     <span class="mc-qty">
@@ -113,7 +123,11 @@
           <div class="adv-body">
             <div class="bundle-amount">${flakes(b.snowflakes)}</div>
             <p class="bundle-bonus ${bonus > 0 ? "" : "is-none"}">${bonus > 0 ? `+${bonus}% more Snowflakes per dollar` : "The starter bundle"}</p>
-            <button class="mc-btn is-go is-block" type="button" data-add="${esc(b.id)}">Add to cart · ${usd(b.price)}</button>
+            ${
+              checkoutReady()
+                ? `<a class="mc-btn is-go is-block" href="${esc(buyUrl(b))}" rel="noopener">Buy · ${usd(b.price)}</a>`
+                : `<button class="mc-btn is-go is-block" type="button" data-add="${esc(b.id)}">Add to cart · ${usd(b.price)}</button>`
+            }
           </div>
         </div>
       </div>`;
@@ -200,7 +214,7 @@
             ({ bundle, qty }) => `
         <div class="cart-row">
           <span class="slot slot-lg"><i data-sprite="snowflake" data-color="#55ffff"></i><b class="slot-count">${qty > 1 ? qty : ""}</b></span>
-          <span class="cart-row-info"><b>${esc(bundle.name)}</b><span>${flakes(bundle.snowflakes)} · ${usd(bundle.price)} each</span></span>
+          <span class="cart-row-info"><b>${checkoutReady() ? `<a href="${esc(buyUrl(bundle))}" rel="noopener">${esc(bundle.name)}</a>` : esc(bundle.name)}</b><span>${flakes(bundle.snowflakes)} · ${usd(bundle.price)} each</span></span>
           ${qtyHtml(bundle, qty)}
           <strong class="cart-row-line">${usd(bundle.price * qty)}</strong>
         </div>`
@@ -217,7 +231,7 @@
       ${rows.length ? `<button class="cart-link" type="button" data-clear>Clear cart</button>` : ""}
       <p class="cart-fine">${
         checkoutReady()
-          ? "You'll finish paying on our secure checkout page. Snowflakes go to the Minecraft username you enter there."
+          ? "Checkout opens our Tebex store. Add these bundles to the Tebex basket, pay, and enter your Minecraft username. Snowflakes arrive in-game, even if you're offline."
           : "Payments aren't open yet, so nothing can be charged here. Join the Discord to hear when the store opens."
       }</p>`;
   }

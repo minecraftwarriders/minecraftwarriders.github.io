@@ -2,7 +2,9 @@
  * War Riders store catalogue.
  *
  * bundles   - Snowflake bundles sold for real money (USD). These are the only
- *             things the website checkout sells.
+ *             things the website checkout sells. packageId is the number of
+ *             the matching Tebex package (its URL ends /package/<number>);
+ *             leave it "" until that package exists.
  * icon      - a sprite name from world.js.
  * cosmetics - The in-game catalogue. Bought in-game with Snowflakes, never on
  *             the website. price: null + advent: true = Advent exclusive
@@ -10,12 +12,12 @@
  */
 window.WR_SHOP_DATA = {
   bundles: [
-    { id: "coin-pocket-change", name: "Pocket Change", snowflakes: 100, price: 0.99 },
-    { id: "coin-little-treat", name: "Little Treat", snowflakes: 300, price: 2.49 },
-    { id: "coin-the-splurge", name: "The Splurge", snowflakes: 600, price: 4.49 },
-    { id: "coin-big-bag", name: "Big Bag", snowflakes: 1200, price: 7.99, tag: "Popular" },
-    { id: "coin-loaded", name: "Loaded", snowflakes: 2500, price: 14.99 },
-    { id: "coin-unhinged", name: "Absolutely Unhinged", snowflakes: 5000, price: 24.99, tag: "Best value" },
+    { id: "coin-pocket-change", name: "Pocket Change", snowflakes: 100, price: 0.99, packageId: "" },
+    { id: "coin-little-treat", name: "Little Treat", snowflakes: 300, price: 2.49, packageId: "" },
+    { id: "coin-the-splurge", name: "The Splurge", snowflakes: 600, price: 4.49, packageId: "" },
+    { id: "coin-big-bag", name: "Big Bag", snowflakes: 1200, price: 7.99, packageId: "", tag: "Popular" },
+    { id: "coin-loaded", name: "Loaded", snowflakes: 2500, price: 14.99, packageId: "" },
+    { id: "coin-unhinged", name: "Absolutely Unhinged", snowflakes: 5000, price: 24.99, packageId: "", tag: "Best value" },
   ],
 
   categories: [
