@@ -714,3 +714,27 @@
     height: 36px;
   }
 }
+
+/* delivery time note */
+.deliver-note {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 2px solid #000;
+  background: #fff3c4;
+  box-shadow: inset 2px 2px 0 #fffbe6, inset -2px -2px 0 #c9a93a;
+  color: #2b2410;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.deliver-note b {
+  font-family: var(--pixel);
+  font-size: 17px;
+  font-weight: 600;
+  color: #000;
+}
+.mc-note + .deliver-note {
+  margin-top: 12px;
+}

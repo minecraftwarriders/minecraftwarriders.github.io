@@ -181,6 +181,7 @@
         </div>
         ${rows.length ? `<div class="cart-total"><span>${flakes(t.flakes)}</span><strong>${usd(t.usd)}</strong></div>` : ""}
         ${checkoutHtml(rows.length > 0)}
+        ${rows.length && checkoutReady() ? `<p class="cart-fine">Arrives in-game within about 2 minutes, even if you're offline.</p>` : ""}
         ${rows.length ? `<a class="cart-link" href="./cart.html#cart">View full cart</a>` : ""}
         ${checkoutReady() ? "" : `<p class="cart-fine">Payments aren't open yet. Nothing is charged on this site.</p>`}`;
     }
@@ -306,7 +307,7 @@
       ${rows.length ? `<button class="cart-link" type="button" data-clear>Clear cart</button>` : ""}
       <p class="cart-fine">${
         checkoutReady()
-          ? "Type your Minecraft username, then pay on Tebex. No account needed. Snowflakes arrive in-game, even if you're offline."
+          ? "Type your Minecraft username, then pay on Tebex. No account needed. Snowflakes arrive in-game within about 2 minutes, even if you're offline."
           : "Payments aren't open yet, so nothing can be charged here. Join the Discord to hear when the store opens."
       }</p>`;
   }
@@ -370,7 +371,7 @@
   if (params.get("checkout") === "done") {
     writeCart([]);
     history.replaceState(null, "", location.pathname + location.hash);
-    setTimeout(() => window.WR?.toast("Thanks for supporting War Riders!", "Your Snowflakes are on the way in-game.", "snowflake", "#55ffff"), 300);
+    setTimeout(() => window.WR?.toast("Thanks for supporting War Riders!", "Your Snowflakes arrive in-game within about 2 minutes.", "snowflake", "#55ffff"), 300);
   }
 
   renderBundles();
