@@ -12,12 +12,12 @@
  */
 window.WR_SHOP_DATA = {
   bundles: [
-    { id: "coin-pocket-change", name: "Pocket Change", snowflakes: 100, price: 0.99, packageId: "7885440" },
-    { id: "coin-little-treat", name: "Little Treat", snowflakes: 300, price: 2.49, packageId: "7885444" },
-    { id: "coin-the-splurge", name: "The Splurge", snowflakes: 600, price: 4.49, packageId: "7885446" },
-    { id: "coin-big-bag", name: "Big Bag", snowflakes: 1200, price: 7.99, packageId: "7885447", tag: "Popular" },
-    { id: "coin-loaded", name: "Loaded", snowflakes: 2500, price: 14.99, packageId: "7885450" },
-    { id: "coin-unhinged", name: "Absolutely Unhinged", snowflakes: 5000, price: 24.99, packageId: "7885451", tag: "Best value" },
+    { id: "coin-pocket-change", name: "Pocket Change", snowflakes: 250, price: 0.99, packageId: "7885440" },
+    { id: "coin-little-treat", name: "Little Treat", snowflakes: 700, price: 2.49, packageId: "7885444" },
+    { id: "coin-the-splurge", name: "The Splurge", snowflakes: 1400, price: 4.49, packageId: "7885446" },
+    { id: "coin-big-bag", name: "Big Bag", snowflakes: 2800, price: 7.99, packageId: "7885447", tag: "Popular" },
+    { id: "coin-loaded", name: "Loaded", snowflakes: 6000, price: 14.99, packageId: "7885450" },
+    { id: "coin-unhinged", name: "Absolutely Unhinged", snowflakes: 11000, price: 24.99, packageId: "7885451", tag: "Best value" },
   ],
 
   categories: [

@@ -7,7 +7,7 @@
   const CONFIG = window.WR_SHOP_CONFIG || {};
   const DATA = window.WR_SHOP_DATA || { bundles: [], categories: [], cosmetics: [] };
   const CART_KEY = "warRidersOrderItems"; // shared with site.js cart counter
-  const BASE_RATE = 100 / 0.99; // Snowflakes per dollar in the smallest bundle
+  const BASE_RATE = 250 / 0.99; // Snowflakes per dollar in the smallest bundle
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (v) =>
