@@ -12,7 +12,7 @@
  *   bundle has no packageId yet. Tebex collects the payment and the Minecraft
  *   username, then runs the package's in-game command to give the Snowflakes.
  */
-const TEBEX_STORE_URL = "https://minecraftwarriders.tebex.io";
+const TEBEX_STORE_URL = "https://minecraft-war-riders.tebex.store";
 
 const DISCORD_URL = "https://discord.gg/PpvEjsumfe";
 const SERVER_IP = "panda.cloudns.nz";
