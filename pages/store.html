@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Store - Minecraft War Riders</title>
     <meta property="og:title" content="Store - Minecraft War Riders" />
-    <meta property="og:description" content="Cosmetic-only winter store: trails, titles, pets and kill effects, unlocked with Snowflakes. No pay-to-win." />
+    <meta property="og:description" content="Buy Snowflake bundles, or see every cosmetic you can unlock in-game. Cosmetic only, no pay-to-win." />
     <meta property="og:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
     <link rel="stylesheet" href="../assets/site.css" />
@@ -42,47 +42,86 @@
       <main class="mc-page">
         <div class="shop-head">
           <div>
-            <h1>Winter Store</h1>
-            <p>Holiday cosmetics, unlocked in-game with <code class="mc-cmd">/shop</code> and worn with <code class="mc-cmd">/cosmetics</code>.</p>
-          </div>
-          <div class="shop-head-actions">
-            <a class="mc-btn is-go" href="./coins.html"><i data-sprite="snowflake" data-color="#55ffff"></i>Get Snowflakes</a>
-            <a class="mc-btn is-discord" href="https://discord.gg/PpvEjsumfe" target="_blank" rel="noopener">Join the Discord</a>
+            <h1>Store</h1>
+            <p>Two ways to get stuff on War Riders. Pick one below.</p>
           </div>
         </div>
 
-        <div class="shop-layout">
-          <div class="mc-stack">
-            <section id="catalogue" aria-labelledby="wrPaneTitle">
-              <div class="mc-tabs" id="wrTabs" role="tablist" aria-label="Cosmetic categories"></div>
-              <div class="mc-window">
-                <div class="mc-window-title"><h2 id="wrPaneTitle">All cosmetics</h2><small class="title-fair">Cosmetic only, no pay-to-win</small></div>
-                <div class="mc-pane" data-tile="snow">
-                  <div class="shop-toolbar">
-                    <p id="wrTabNote"></p>
-                    <input id="wrSearch" class="mc-search" type="search" placeholder="Search cosmetics" aria-label="Search cosmetics" autocomplete="off" />
-                  </div>
-                  <div class="shop-grid" id="wrGrid"></div>
-                </div>
-              </div>
-            </section>
+        <nav class="path-pick" aria-label="Store sections">
+          <a class="path-card is-money" href="#buy">
+            <img class="px-icon px-xl" src="../assets/icons/money-bag.png" alt="" />
+            <span class="path-text">
+              <span class="path-kicker">Costs real money</span>
+              <b>Buy Snowflakes</b>
+              <span>Bundles paid on Tebex. They land in-game, even if you're offline.</span>
+            </span>
+            <span class="path-go" aria-hidden="true">&#9660;</span>
+          </a>
+          <a class="path-card is-game" href="#ingame">
+            <img class="px-icon px-xl" src="../assets/icons/chest-gold.png" alt="" />
+            <span class="path-text">
+              <span class="path-kicker">Free, in-game</span>
+              <b>Unlock cosmetics</b>
+              <span>Spend Snowflakes with <code class="mc-cmd">/shop</code>. Some can only be earned.</span>
+            </span>
+            <span class="path-go" aria-hidden="true">&#9660;</span>
+          </a>
+        </nav>
 
-            <section class="mc-window" aria-labelledby="bundlesTitle">
-              <div class="mc-window-title"><h2 id="bundlesTitle">Snowflake bundles</h2><small>You also earn Snowflakes by playing</small></div>
+        <section class="zone is-money" id="buy" aria-labelledby="buyTitle">
+          <header class="zone-head">
+            <img class="px-icon px-lg" src="../assets/icons/coin.png" alt="" />
+            <div>
+              <h2 id="buyTitle">Buy with real money</h2>
+              <p>The only things sold on this website. Snowflakes are a cosmetic currency, never pay-to-win.</p>
+            </div>
+          </header>
+          <div class="shop-layout">
+            <div class="mc-window">
+              <div class="mc-window-title"><h3>Snowflake bundles</h3><small>Bigger bundles give more per dollar</small></div>
               <div class="mc-pane" data-tile="stone">
                 <div class="bundle-grid" id="wrBundleStrip"></div>
               </div>
-            </section>
-          </div>
-          <aside class="shop-aside" aria-label="Cart">
-            <div class="mc-window" id="wrMiniCart"></div>
-            <div class="mc-window shop-ip">
-              <div class="mc-window-title"><h2>Server</h2></div>
-              <p class="shop-ip-text">panda.cloudns.nz</p>
-              <button class="mc-btn is-block" type="button" data-copy="panda.cloudns.nz"><i data-sprite="copy"></i>Copy IP</button>
             </div>
-          </aside>
-        </div>
+            <aside class="shop-aside" aria-label="Cart">
+              <div class="mc-window" id="wrMiniCart"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="zone is-game" id="ingame" aria-labelledby="gameTitle">
+          <header class="zone-head">
+            <img class="px-icon px-lg" src="../assets/icons/chest.png" alt="" />
+            <div>
+              <h2 id="gameTitle">Unlock in-game</h2>
+              <p>Nothing here is sold on the website. Join <b>panda.cloudns.nz</b>, then unlock with <code class="mc-cmd">/shop</code> and wear with <code class="mc-cmd">/cosmetics</code>.</p>
+            </div>
+          </header>
+
+          <ul class="earn-steps" aria-label="How to get cosmetics">
+            <li><img class="px-icon" src="../assets/icons/sword.png" alt="" /><span><b>Play to earn Snowflakes</b>You earn them just by playing on the network.</span></li>
+            <li><img class="px-icon" src="../assets/icons/key.png" alt="" /><span><b>Unlock in <code class="mc-cmd">/shop</code></b>Each cosmetic shows its Snowflake price.</span></li>
+            <li><img class="px-icon" src="../assets/icons/gift.png" alt="" /><span><b>Some are earn-only</b>Advent rewards can't be bought at all.</span></li>
+          </ul>
+
+          <div id="catalogue">
+            <div class="mc-tabs" id="wrTabs" role="tablist" aria-label="Cosmetic categories"></div>
+            <div class="mc-window">
+              <div class="mc-window-title"><h3 id="wrPaneTitle">All cosmetics</h3><small class="title-fair">Cosmetic only, no pay-to-win</small></div>
+              <div class="mc-pane" data-tile="snow">
+                <div class="shop-toolbar">
+                  <p id="wrTabNote"></p>
+                  <input id="wrSearch" class="mc-search" type="search" placeholder="Search cosmetics" aria-label="Search cosmetics" autocomplete="off" />
+                </div>
+                <div class="cos-legend" aria-label="Key">
+                  <span><i class="sf" data-sprite="snowflake" data-color="#55ffff" aria-hidden="true"></i>Snowflake price, unlock in <code class="mc-cmd">/shop</code></span>
+                  <span><img class="px-icon px-sm" src="../assets/icons/gift.png" alt="" />Earn-only reward</span>
+                </div>
+                <div class="shop-grid" id="wrGrid"></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
     <div class="wr-cart-bar" id="wrCartBar" hidden></div>

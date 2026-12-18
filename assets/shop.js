@@ -162,7 +162,7 @@
     const t = totals();
     if (box) {
       box.innerHTML = `
-        <div class="mc-window-title"><h2>Cart</h2><small>${t.count ? `${t.count} item${t.count === 1 ? "" : "s"}` : "Empty"}</small></div>
+        <div class="mc-window-title"><h2 class="title-icon"><img class="px-icon" src="../assets/icons/money-bag.png" alt="" />Cart</h2><small>${t.count ? `${t.count} item${t.count === 1 ? "" : "s"}` : "Empty"}</small></div>
         <div class="cart-slots">
           ${
             rows.length
@@ -176,7 +176,7 @@
               </div>`
                   )
                   .join("")
-              : `<p class="cart-empty">Empty. Add a Snowflake bundle, then spend the Snowflakes on cosmetics in-game.</p>`
+              : `<p class="cart-empty">Empty. Add a Snowflake bundle to buy it with real money.</p>`
           }
         </div>
         ${rows.length ? `<div class="cart-total"><span>${flakes(t.flakes)}</span><strong>${usd(t.usd)}</strong></div>` : ""}
@@ -223,7 +223,7 @@
     const list = [
       { id: "all", label: "All", icon: "chest", n: DATA.cosmetics.length },
       ...DATA.categories.map((c) => ({ ...c, n: count(c.id) })),
-      { id: "advent", label: "Advent", icon: "lock", n: count("advent") },
+      { id: "advent", label: "Earn-only", icon: "lock", n: count("advent") },
     ];
     tabs.innerHTML = list
       .map(
@@ -242,14 +242,14 @@
       return !q || `${c.name} ${catLabel(c.cat)}`.toLowerCase().includes(q);
     });
     const title = $("#wrPaneTitle");
-    if (title) title.textContent = view.tab === "all" ? "All cosmetics" : view.tab === "advent" ? "Advent exclusives" : catLabel(view.tab);
+    if (title) title.textContent = view.tab === "all" ? "All cosmetics" : view.tab === "advent" ? "Earn-only rewards" : catLabel(view.tab);
     const note = $("#wrTabNote");
     if (note) {
       const cat = DATA.categories.find((c) => c.id === view.tab);
       note.textContent = cat
         ? cat.note
         : view.tab === "advent"
-          ? "Unlocked from the Advent calendar in-game. They can't be bought."
+          ? "Earn-only: unlocked from the Advent calendar in-game. They can't be bought with money or Snowflakes."
           : "Buy with /shop in-game, equip with /cosmetics.";
     }
     const frameKind = { trails: "", titles: "is-goal", pets: "is-goal", kills: "is-challenge" };
@@ -265,7 +265,7 @@
               <span class="cosmetic-cat">${esc(catLabel(c.cat))}</span>
               ${
                 c.advent
-                  ? `<span class="cosmetic-price is-locked"><i data-sprite="lock"></i>Advent exclusive</span>`
+                  ? `<span class="cosmetic-price is-earned"><img class="px-icon px-sm" src="../assets/icons/gift.png" alt="" />Earn-only</span>`
                   : `<span class="cosmetic-price">${flakes(c.price)}</span>`
               }
             </div>
