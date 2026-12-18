@@ -7,14 +7,21 @@
  *   checkout button reads "Store opening soon - join the Discord" and links to
  *   Discord, and no payment is ever attempted from this website.
  *
- *   Once it is set, each Snowflake bundle's button opens that bundle's Tebex
- *   package (its packageId in shop-data.js), or the store's front page if the
- *   bundle has no packageId yet. Tebex collects the payment and the Minecraft
- *   username, then runs the package's in-game command to give the Snowflakes.
+ *   Used as the fallback link if the one-click checkout below can't start.
+ *
+ * TEBEX_PUBLIC_TOKEN
+ *   The store's PUBLIC token (creator.tebex.io > Integrations > API keys, the
+ *   short one like "abcd-1234..."). It is public by design: Tebex prints it in
+ *   the store's own pages. NEVER put the private/secret key here.
+ *   With it, "Checkout on Tebex" builds a Tebex basket from this site's cart
+ *   (each bundle's packageId in shop-data.js, with its quantity) for the
+ *   Minecraft username typed in the cart, then sends the buyer straight to
+ *   Tebex's payment page. Tebex runs each package's in-game command after.
  */
 const TEBEX_STORE_URL = "https://minecraft-war-riders.tebex.store";
+const TEBEX_PUBLIC_TOKEN = "rw8c-a8ef4a6a07b59d644507cc05c92abd4a1558947a";
 
 const DISCORD_URL = "https://discord.gg/PpvEjsumfe";
 const SERVER_IP = "panda.cloudns.nz";
 
-window.WR_SHOP_CONFIG = { TEBEX_STORE_URL, DISCORD_URL, SERVER_IP };
+window.WR_SHOP_CONFIG = { TEBEX_STORE_URL, TEBEX_PUBLIC_TOKEN, DISCORD_URL, SERVER_IP };

@@ -56,18 +56,97 @@
     const u = typeof CONFIG.TEBEX_STORE_URL === "string" ? CONFIG.TEBEX_STORE_URL.trim().replace(/\/+$/, "") : "";
     return /^https:\/\/[^\s"'<>]+$/.test(u) ? u : "";
   };
-  const checkoutReady = () => tebexBase() !== "";
-  const buyUrl = (b) => {
-    const base = tebexBase();
-    if (!base) return "";
-    const id = String(b.packageId || "").trim();
-    return /^\d+$/.test(id) ? `${base}/package/${id}` : base;
+  const tebexToken = () => {
+    const t = typeof CONFIG.TEBEX_PUBLIC_TOKEN === "string" ? CONFIG.TEBEX_PUBLIC_TOKEN.trim() : "";
+    return /^[a-z0-9]{4}-[a-z0-9]+$/i.test(t) ? t : "";
   };
-  function checkoutButtonHtml() {
+  const checkoutReady = () => tebexBase() !== "" && tebexToken() !== "";
+  const NAME_KEY = "warRidersMcName";
+  const NAME_OK = /^\.?[A-Za-z0-9_]{3,16}$/; // Java names; a leading "." is a Bedrock (Geyser) name
+  const savedName = () => {
+    try {
+      return localStorage.getItem(NAME_KEY) || "";
+    } catch {
+      return "";
+    }
+  };
+  let busy = false;
+
+  function checkoutHtml(hasItems) {
     if (!checkoutReady()) {
       return `<a class="mc-btn is-discord is-block" href="${esc(CONFIG.DISCORD_URL)}" target="_blank" rel="noopener">Store opening soon, join the Discord</a>`;
     }
-    return `<a class="mc-btn is-go is-block" href="${esc(tebexBase())}" rel="noopener">Checkout on Tebex</a>`;
+    if (!hasItems) return "";
+    return `
+      <form class="checkout-form" data-checkout novalidate>
+        <label class="checkout-label">Minecraft username
+          <input class="mc-search checkout-name" name="mcname" type="text" value="${esc(savedName())}" placeholder="Steve" maxlength="17"
+            autocomplete="username" autocapitalize="off" spellcheck="false" required />
+        </label>
+        <p class="checkout-error" role="alert" hidden></p>
+        <button class="mc-btn is-go is-block" type="submit"${busy ? " disabled" : ""}>${busy ? "Opening checkout…" : "Checkout on Tebex"}</button>
+      </form>`;
+  }
+
+  // Build a Tebex basket for this cart and send the buyer to Tebex's payment page.
+  async function startCheckout(form) {
+    const input = form.querySelector(".checkout-name");
+    const errorBox = form.querySelector(".checkout-error");
+    const button = form.querySelector("button[type=submit]");
+    const showError = (msg) => {
+      errorBox.innerHTML = msg;
+      errorBox.hidden = false;
+    };
+    errorBox.hidden = true;
+    const name = input.value.trim();
+    if (!NAME_OK.test(name)) {
+      showError("Type the exact Minecraft username that should get the Snowflakes (3-16 letters, numbers or _).");
+      input.focus();
+      return;
+    }
+    const rows = grouped();
+    const missing = rows.find(({ bundle }) => !/^\d+$/.test(String(bundle.packageId || "")));
+    if (!rows.length) return;
+    if (missing) {
+      showError(`${esc(missing.bundle.name)} isn't on Tebex yet. Remove it to check out.`);
+      return;
+    }
+    try {
+      localStorage.setItem(NAME_KEY, name);
+    } catch {}
+    busy = true;
+    button.disabled = true;
+    button.textContent = "Opening checkout…";
+    const api = "https://headless.tebex.io/api";
+    const here = (page) => new URL(page, location.href).href;
+    const post = async (url, body) => {
+      const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.detail || json.message || json.title || `Tebex said ${res.status}`);
+      return json.data || json;
+    };
+    try {
+      const basket = await post(`${api}/accounts/${encodeURIComponent(tebexToken())}/baskets`, {
+        username: name,
+        complete_url: here("./coins.html?checkout=done"),
+        cancel_url: here("./cart.html#cart"),
+        complete_auto_redirect: true,
+      });
+      let latest = basket;
+      for (const { bundle, qty } of rows) {
+        latest = await post(`${api}/baskets/${encodeURIComponent(basket.ident)}/packages`, { package_id: String(bundle.packageId), quantity: qty });
+      }
+      const pay = latest?.links?.checkout || basket?.links?.checkout;
+      if (!pay || !/^https:\/\/[a-z0-9.-]*tebex\.io\//i.test(pay)) throw new Error("Tebex didn't return a checkout link.");
+      location.href = pay;
+    } catch (err) {
+      busy = false;
+      button.disabled = false;
+      button.textContent = "Checkout on Tebex";
+      showError(
+        `Checkout couldn't start (${esc(err.message)}). Try again, or <a href="${esc(tebexBase())}" rel="noopener">buy on our Tebex store</a> directly.`
+      );
+    }
   }
   const qtyHtml = (b, qty) => `
     <span class="mc-qty">
@@ -101,7 +180,7 @@
           }
         </div>
         ${rows.length ? `<div class="cart-total"><span>${flakes(t.flakes)}</span><strong>${usd(t.usd)}</strong></div>` : ""}
-        ${checkoutButtonHtml()}
+        ${checkoutHtml(rows.length > 0)}
         ${rows.length ? `<a class="cart-link" href="./cart.html#cart">View full cart</a>` : ""}
         ${checkoutReady() ? "" : `<p class="cart-fine">Payments aren't open yet. Nothing is charged on this site.</p>`}`;
     }
@@ -123,11 +202,7 @@
           <div class="adv-body">
             <div class="bundle-amount">${flakes(b.snowflakes)}</div>
             <p class="bundle-bonus ${bonus > 0 ? "" : "is-none"}">${bonus > 0 ? `+${bonus}% more Snowflakes per dollar` : "The starter bundle"}</p>
-            ${
-              checkoutReady()
-                ? `<a class="mc-btn is-go is-block" href="${esc(buyUrl(b))}" rel="noopener">Buy · ${usd(b.price)}</a>`
-                : `<button class="mc-btn is-go is-block" type="button" data-add="${esc(b.id)}">Add to cart · ${usd(b.price)}</button>`
-            }
+            <button class="mc-btn is-go is-block" type="button" data-add="${esc(b.id)}">Add to cart · ${usd(b.price)}</button>
           </div>
         </div>
       </div>`;
@@ -214,7 +289,7 @@
             ({ bundle, qty }) => `
         <div class="cart-row">
           <span class="slot slot-lg"><i data-sprite="snowflake" data-color="#55ffff"></i><b class="slot-count">${qty > 1 ? qty : ""}</b></span>
-          <span class="cart-row-info"><b>${checkoutReady() ? `<a href="${esc(buyUrl(bundle))}" rel="noopener">${esc(bundle.name)}</a>` : esc(bundle.name)}</b><span>${flakes(bundle.snowflakes)} · ${usd(bundle.price)} each</span></span>
+          <span class="cart-row-info"><b>${esc(bundle.name)}</b><span>${flakes(bundle.snowflakes)} · ${usd(bundle.price)} each</span></span>
           ${qtyHtml(bundle, qty)}
           <strong class="cart-row-line">${usd(bundle.price * qty)}</strong>
         </div>`
@@ -227,11 +302,11 @@
       <div class="mc-window-title"><h2>Order</h2></div>
       <div class="cart-sum-row"><span>Snowflakes</span><b>${flakes(t.flakes)}</b></div>
       <div class="cart-sum-row is-total"><span>Total</span><b>${usd(t.usd)}</b></div>
-      ${checkoutButtonHtml()}
+      ${checkoutHtml(rows.length > 0)}
       ${rows.length ? `<button class="cart-link" type="button" data-clear>Clear cart</button>` : ""}
       <p class="cart-fine">${
         checkoutReady()
-          ? "Checkout opens our Tebex store. Add these bundles to the Tebex basket, pay, and enter your Minecraft username. Snowflakes arrive in-game, even if you're offline."
+          ? "Type your Minecraft username, then pay on Tebex. No account needed. Snowflakes arrive in-game, even if you're offline."
           : "Payments aren't open yet, so nothing can be charged here. Join the Discord to hear when the store opens."
       }</p>`;
   }
@@ -266,6 +341,19 @@
     view.q = e.target.value;
     renderCatalogue();
   });
+  document.addEventListener("submit", (e) => {
+    const form = e.target.closest("[data-checkout]");
+    if (!form) return;
+    e.preventDefault();
+    if (!busy) startCheckout(form);
+  });
+  // Keep the username in sync between the side cart and re-renders.
+  document.addEventListener("input", (e) => {
+    if (!e.target.matches(".checkout-name")) return;
+    try {
+      localStorage.setItem(NAME_KEY, e.target.value.trim());
+    } catch {}
+  });
   window.addEventListener("war-riders-cart-change", renderAll);
   window.addEventListener("storage", renderAll);
 
@@ -275,6 +363,14 @@
     if (!Array.isArray(stored) || stored.length !== readCart().length) writeCart(readCart());
   } catch {
     writeCart([]);
+  }
+
+  // Back from a finished Tebex payment: empty the cart and say thanks.
+  const params = new URLSearchParams(location.search);
+  if (params.get("checkout") === "done") {
+    writeCart([]);
+    history.replaceState(null, "", location.pathname + location.hash);
+    setTimeout(() => window.WR?.toast("Thanks for supporting War Riders!", "Your Snowflakes are on the way in-game.", "snowflake", "#55ffff"), 300);
   }
 
   renderBundles();

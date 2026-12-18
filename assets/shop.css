@@ -285,6 +285,38 @@
   text-decoration: underline;
   cursor: pointer;
 }
+/* checkout: Minecraft username, then straight to Tebex */
+.checkout-form {
+  display: grid;
+  gap: 8px;
+}
+.checkout-label {
+  display: grid;
+  gap: 4px;
+  font-family: var(--pixel);
+  font-size: 15px;
+  color: #222;
+}
+.checkout-name {
+  width: 100%;
+}
+.checkout-error {
+  margin: 0;
+  padding: 6px 8px;
+  border: 2px solid #7a1212;
+  background: #ffdede;
+  color: #5c0b0b;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.checkout-error a {
+  color: inherit;
+  font-weight: 800;
+}
+.mc-btn:disabled {
+  cursor: progress;
+  filter: grayscale(0.6);
+}
 .cart-fine {
   margin: 10px 0 0;
   font-size: 13px;
@@ -386,10 +418,18 @@
     width: 100%;
   }
   .cart-row {
-    grid-template-columns: 56px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr) auto;
+  }
+  .cart-row-info {
+    grid-column: 2 / -1;
+  }
+  .cart-row .mc-qty {
+    grid-column: 2;
+    justify-self: start;
   }
   .cart-row-line {
-    text-align: left;
+    grid-column: 3;
+    text-align: right;
   }
   .wr-cart-bar:not([hidden]) {
     display: block;
