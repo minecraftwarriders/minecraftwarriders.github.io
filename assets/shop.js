@@ -9,8 +9,9 @@
   const DATA = window.WR_SHOP_DATA || {};
   const SHARDS = (DATA.shards || []).map((p) => ({ ...p, kind: "shard" }));
   const RANKS = (DATA.ranks || []).map((p) => ({ ...p, kind: "rank" }));
+  const UPGRADES = (DATA.upgrades || []).map((p) => ({ ...p, kind: "rank", upgrade: true }));
   const FLAKES = (DATA.snowflakes || []).map((p) => ({ ...p, kind: "flake" }));
-  const PRODUCTS = [...SHARDS, ...RANKS, ...FLAKES];
+  const PRODUCTS = [...SHARDS, ...RANKS, ...UPGRADES, ...FLAKES];
   const COSMETICS = DATA.cosmetics || [];
   const CATEGORIES = DATA.categories || [];
   const RARITIES = DATA.rarities || [];
@@ -52,7 +53,9 @@
         ? amount("flakes", p.snowflakes)
         : p.monthly
           ? `Monthly rank · ${amount("shards", p.shardsEach)} a month`
-          : "Lifetime rank";
+          : p.upgrade
+            ? `Rank upgrade · needs ${esc(rankName(p.from))}`
+            : "Lifetime rank";
 
   /* ---------- cart ---------- */
   function readCart() {
@@ -190,7 +193,13 @@
       for (const { product, qty } of rows) {
         const body = { package_id: String(product.packageId), quantity: qty };
         if (product.monthly) body.type = "subscription";
-        latest = await post(`${api}/baskets/${encodeURIComponent(basket.ident)}/packages`, body);
+        try {
+          latest = await post(`${api}/baskets/${encodeURIComponent(basket.ident)}/packages`, body);
+        } catch (err) {
+          // Tebex refuses an upgrade when this username never bought the earlier rank.
+          if (product.upgrade && /purchasable/i.test(err.message)) err.needsRank = product;
+          throw err;
+        }
       }
       const pay = latest?.links?.checkout || basket?.links?.checkout;
       if (!pay || !/^https:\/\/[a-z0-9.-]*tebex\.io\//i.test(pay)) throw new Error("Tebex didn't return a checkout link.");
@@ -199,6 +208,11 @@
       busy = false;
       button.disabled = false;
       button.textContent = "Checkout on Tebex";
+      if (err.needsRank) {
+        const u = err.needsRank;
+        showError(`${esc(name)} hasn't bought ${esc(rankName(u.from))} here, so the ${esc(u.name)} upgrade isn't available. Remove it and <a href="./store.html#${esc(u.to)}">get ${esc(rankName(u.to))}</a> instead.`);
+        return;
+      }
       showError(
         `Checkout couldn't start (${esc(err.message)}). Try again, or <a href="${esc(tebexBase())}" rel="noopener">buy on our Tebex store</a> directly.`
       );
@@ -313,6 +327,14 @@
         ${addBtn(p)}
       </article>`;
   }
+  function upgradeNode(p) {
+    return `
+      <div class="upgrade-row" id="${esc(p.id)}" style="--rank:${esc(p.color)}">
+        <span class="rank-badge"><i data-sprite="shield" data-color="${esc(p.color)}"></i></span>
+        <span class="upgrade-name"><b>${esc(p.name)}</b><small>For ${esc(rankName(p.from))} owners</small></span>
+        ${addBtn(p)}
+      </div>`;
+  }
   function renderProducts() {
     const fill = (sel, html) => {
       const el = $(sel);
@@ -320,6 +342,7 @@
     };
     fill("#wrShardGrid", SHARDS.map(shardNode).join(""));
     fill("#wrRankGrid", RANKS.map(rankNode).join(""));
+    fill("#wrUpgradeList", UPGRADES.map(upgradeNode).join(""));
     fill("#wrFlakeGrid", FLAKES.map(flakeNode).join(""));
   }
 
@@ -465,7 +488,7 @@
       const look = productLook(p);
       window.WR?.toast(
         already ? "Already in your cart" : "Added to cart",
-        p.kind === "rank" ? `${p.name} rank${p.monthly ? ", monthly" : ""}` : p.kind === "shard" ? `${p.name}: ${num(p.shards)} Shards` : `${p.name}: ${num(p.snowflakes)} Snowflakes`,
+        p.upgrade ? `${p.name} upgrade` : p.kind === "rank" ? `${p.name} rank${p.monthly ? ", monthly" : ""}` : p.kind === "shard" ? `${p.name}: ${num(p.shards)} Shards` : `${p.name}: ${num(p.snowflakes)} Snowflakes`,
         look.sprite,
         look.color
       );

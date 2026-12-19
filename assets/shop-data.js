@@ -6,6 +6,8 @@
  *   shards    - Shard bundles. Shards are the premium currency: money only.
  *   ranks     - lifetime ranks (one per player, the highest one counts) and
  *               Rider+, a monthly subscription that also gives 300 Shards.
+ *   upgrades  - cheaper rank upgrades. Tebex only sells one to a username that
+ *               already bought the earlier rank (Required Packages).
  *   snowflakes - Snowflake bundles. Snowflakes only buy winter items, which
  *               are on sale in-game Dec 1 to Jan 6.
  *
@@ -40,6 +42,12 @@ window.WR_SHOP_DATA = {
       id: "rank-riderplus", name: "Rider+", price: 4.99, packageId: "7890372", color: "#ffd36b", monthly: true, shardsEach: 300,
       perks: ["300 Shards every month", "Gold + badge after your name", "/nick (no colours) and /hat", "6 Rider+ cosmetics, including the Rider's Foal pet", "Stacks with any lifetime rank", "Cancel any time"],
     },
+  ],
+
+  upgrades: [
+    { id: "upgrade-squire-knight", name: "Squire to Knight", from: "rank-squire", to: "rank-knight", price: 8, packageId: "7890392", color: "#5599ff", lifetime: true },
+    { id: "upgrade-knight-warlord", name: "Knight to Warlord", from: "rank-knight", to: "rank-warlord", price: 12, packageId: "7890394", color: "#ffaa00", lifetime: true },
+    { id: "upgrade-squire-warlord", name: "Squire to Warlord", from: "rank-squire", to: "rank-warlord", price: 20, packageId: "7890395", color: "#ffaa00", lifetime: true },
   ],
 
   snowflakes: [
