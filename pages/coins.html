@@ -3,21 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Snowflakes - Minecraft War Riders</title>
-    <meta property="og:title" content="Snowflakes - Minecraft War Riders" />
-    <meta property="og:description" content="Snowflakes are the War Riders in-game currency for cosmetics. Cosmetic only, no pay-to-win." />
+    <title>Shards - Minecraft War Riders</title>
+    <meta property="og:title" content="Shards - Minecraft War Riders" />
+    <meta property="og:description" content="Buy Shards, the War Riders premium currency for cosmetics. Cosmetic only, no pay-to-win." />
     <meta property="og:image" content="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
     <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/minecraftwarriders/minecraftwarriders.github.io/main/assets/logo.png" />
     <link rel="stylesheet" href="../assets/site.css" />
     <link rel="stylesheet" href="../assets/desktop.css" media="(min-width: 781px)" />
     <link rel="stylesheet" href="../assets/mobile.css" media="(max-width: 780px)" />
     <link rel="stylesheet" href="../assets/world.css" />
-    <link rel="stylesheet" href="../assets/shop.css?v=20261218" />
-    <script src="../assets/site.js" defer></script>
-    <script src="../assets/world.js" defer></script>
+    <link rel="stylesheet" href="../assets/shop.css?v=20261219" />
+    <script src="../assets/site.js?v=20261219" defer></script>
+    <script src="../assets/world.js?v=20261219" defer></script>
     <script src="../assets/shop-config.js" defer></script>
-    <script src="../assets/shop-data.js?v=20261218" defer></script>
-    <script src="../assets/shop.js?v=20261218" defer></script>
+    <script src="../assets/shop-data.js?v=20261219" defer></script>
+    <script src="../assets/shop.js?v=20261219" defer></script>
   </head>
   <body class="art-page store-page wr-shop">
     <div class="app">
@@ -31,7 +31,7 @@
           <a data-nav href="./wiki.html">Wiki</a>
           <a data-nav href="./items.html">Items</a>
           <a data-nav href="./store.html">Store</a>
-          <a data-nav class="active" href="./coins.html">Snowflakes</a>
+          <a data-nav class="active" href="./coins.html">Shards</a>
         </nav>
         <div class="topbar-right" style="margin-left: auto">
           <a class="btn" href="./cart.html">Cart <span class="cart-count" data-cart-count>0</span></a>
@@ -43,35 +43,47 @@
         <div class="shop-head">
           <div>
             <span class="shop-head-kicker"><img class="px-icon" src="../assets/icons/money-bag.png" alt="" />Costs real money</span>
-            <h1>Snowflakes</h1>
-            <p>War Riders' in-game currency for cosmetics. You earn them by playing, or grab a bundle here. Spend them with <code class="mc-cmd">/shop</code>, equip with <code class="mc-cmd">/cosmetics</code>.</p>
+            <h1 class="title-icon"><img class="px-icon px-lg" src="../assets/icons/shard.png" alt="" />Shards</h1>
+            <p>War Riders' premium currency. Shards are only sold here, and buy any year-round cosmetic in <code class="mc-cmd">/cosmetics</code>. Check your balance with <code class="mc-cmd">/wallet</code>.</p>
           </div>
           <div class="shop-head-actions">
-            <a class="mc-btn" href="./store.html#ingame"><img class="px-icon px-sm" src="../assets/icons/chest-gold.png" alt="" />See in-game cosmetics</a>
+            <a class="mc-btn" href="./store.html#ranks"><img class="px-icon px-sm" src="../assets/icons/shield.png" alt="" />See ranks</a>
+            <a class="mc-btn" href="./store.html#ingame"><img class="px-icon px-sm" src="../assets/icons/chest-gold.png" alt="" />See cosmetics</a>
           </div>
         </div>
-        <div class="mc-note" role="note"><i data-sprite="lock" aria-hidden="true"></i><span><b>Cosmetic only, no pay-to-win.</b> Snowflakes only buy cosmetics. They can't buy items, perks or anything that helps you win.</span></div>
-        <div class="deliver-note" role="note"><img class="px-icon" src="../assets/icons/notice.png" alt="" /><span><b>Arrives in about 2 minutes.</b> After you pay, your Snowflakes show up in-game within about 2 minutes. You don't need to be online: they're added to your account either way.</span></div>
+        <div class="mc-note" role="note"><i data-sprite="lock" aria-hidden="true"></i><span><b>Cosmetic only, no pay-to-win.</b> Shards only buy cosmetics. They can't buy items, perks or anything that helps you win.</span></div>
+        <div class="deliver-note" role="note"><img class="px-icon" src="../assets/icons/notice.png" alt="" /><span><b>Arrives in about 2 minutes.</b> After you pay, your Shards show up in-game within about 2 minutes. You don't need to be online: they're added to your account either way.</span></div>
 
         <div class="shop-layout">
           <div class="mc-stack">
             <section class="mc-window" id="bundles" aria-labelledby="bundlesTitle">
-              <div class="mc-window-title"><h2 id="bundlesTitle">Bundles</h2><small>Bigger bundles give more per dollar</small></div>
-              <div class="mc-pane" data-tile="snow">
-                <div class="bundle-grid" id="wrBundleGrid"></div>
+              <div class="mc-window-title"><h2 id="bundlesTitle">Shard bundles</h2><small>Bigger bundles give more per dollar</small></div>
+              <div class="mc-pane" data-tile="stone">
+                <div class="bundle-grid" id="wrShardGrid"></div>
               </div>
             </section>
 
-            <section class="mc-window" aria-labelledby="howTitle">
-              <div class="mc-window-title"><h2 id="howTitle">How it works</h2></div>
+            <section class="mc-window" aria-labelledby="priceTitle">
+              <div class="mc-window-title"><h2 id="priceTitle">What Shards buy</h2><small>Year-round cosmetics</small></div>
               <div class="mc-pane" data-tile="dirt">
-                <div class="adv-tree">
-                  <div class="adv is-goal"><div class="adv-frame"><i data-sprite="cart" data-color="#8b8b8b"></i></div><div class="adv-label"><div class="adv-title">Pick a bundle</div><div class="adv-body"><p>Add one or more Snowflake bundles to your cart.</p></div></div></div>
-                  <div class="adv-branch">
-                    <div class="adv"><div class="adv-frame"><i data-sprite="tag" data-color="#ffaa00"></i></div><div class="adv-label"><div class="adv-title">Check out</div><div class="adv-body"><p>Enter your exact Minecraft username at checkout so the Snowflakes reach you.</p></div></div></div>
-                    <div class="adv is-challenge"><div class="adv-frame"><i data-sprite="snowflake" data-color="#55ffff"></i></div><div class="adv-label"><div class="adv-title">Spend in-game</div><div class="adv-body"><p>Join panda.cloudns.nz, type <code>/shop</code> to unlock cosmetics and <code>/cosmetics</code> to equip them.</p></div></div></div>
-                  </div>
-                </div>
+                <table class="price-table">
+                  <thead><tr><th>Rarity</th><th>Shards</th><th>or Crowns</th></tr></thead>
+                  <tbody>
+                    <tr><td><b class="rarity-dot" style="--rar:#c6c6c6"></b>Common</td><td><i class="sf" data-sprite="gem" data-color="#e05cff" aria-hidden="true"></i>40</td><td><i class="sf" data-sprite="crown" data-color="#ffd84a" aria-hidden="true"></i>200</td></tr>
+                    <tr><td><b class="rarity-dot" style="--rar:#55aaff"></b>Rare</td><td><i class="sf" data-sprite="gem" data-color="#e05cff" aria-hidden="true"></i>100</td><td><i class="sf" data-sprite="crown" data-color="#ffd84a" aria-hidden="true"></i>500</td></tr>
+                    <tr><td><b class="rarity-dot" style="--rar:#c77dff"></b>Epic</td><td><i class="sf" data-sprite="gem" data-color="#e05cff" aria-hidden="true"></i>250</td><td>Shards only</td></tr>
+                    <tr><td><b class="rarity-dot" style="--rar:#ffaa00"></b>Legendary</td><td><i class="sf" data-sprite="gem" data-color="#e05cff" aria-hidden="true"></i>600</td><td>Shards only</td></tr>
+                  </tbody>
+                </table>
+                <p class="pane-lede">Crowns are earned by winning minigames (up to 200 a day), so common and rare cosmetics can be unlocked for free too.</p>
+              </div>
+            </section>
+
+            <section class="mc-window" id="snowflakes" aria-labelledby="flakesTitle">
+              <div class="mc-window-title"><h2 id="flakesTitle" class="title-icon"><i class="sf" data-sprite="snowflake" data-color="#55ffff" aria-hidden="true"></i>Snowflakes</h2><small>Winter only</small></div>
+              <div class="mc-pane" data-tile="snow">
+                <p class="pane-lede">Snowflakes only buy winter items, on sale in-game from Dec 1 to Jan 6. You also get them by throwing snowballs.</p>
+                <div class="bundle-grid" id="wrFlakeGrid"></div>
               </div>
             </section>
           </div>

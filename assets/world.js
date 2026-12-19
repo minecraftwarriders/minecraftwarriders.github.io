@@ -33,6 +33,12 @@
     cart: [".........", "kk.......", ".kkkkkkkk", ".kcccccck", ".kcccccck", "..kccccck", "..kkkkkk.", "..k...k..", ".kkk.kkk."],
     copy: ["kkkkkk...", "kwwwwk...", "kwkkkkkk.", "kwkwwwwwk", "kwkwwwwwk", "kkkwwwwwk", "..kwwwwwk", "..kwwwwwk", "..kkkkkkk"],
     lock: ["...kkk...", "..k...k..", "..k...k..", ".kkkkkkk.", ".kyyyyyk.", ".kyykyyk.", ".kyykyyk.", ".kyyyyyk.", ".kkkkkkk."],
+    gem: ["..kkkkk..", ".kwcccck.", "kcwcccdck", "kkkkkkkkk", "kcccccddk", ".kcccddk.", "..kccdk..", "...kdk...", "....k...."],
+    crown: [".........", "k...k...k", "kk.kck.kk", "kckkcckck", "kccccccck", "kccrcrcck", "kccccccck", "kkkkkkkkk", "........."],
+    hat: [".........", "...kkk...", "..kcwck..", "..kccck..", "..kccck..", "..kdddk..", ".kkkkkkk.", "kccccccck", "kkkkkkkkk"],
+    chat: [".kkkkkkk.", "kccccccck", "kcwcwcwck", "kccccccck", ".kkkkkkk.", "..kck....", "..kk.....", ".........", "........."],
+    arrow: ["......kkk", ".....kwck", "......kck", ".....k.kk", "....k....", "...k.....", "kkk......", "kck......", "kkk......"],
+    shield: ["kkkkkkkkk", "kcccwccck", "kcccwccck", "kwwwwwwwk", "kcccwccck", ".kccwcck.", ".kccwcck.", "..kcwck..", "...kkk..."],
   };
 
   function shade(hex, f) {

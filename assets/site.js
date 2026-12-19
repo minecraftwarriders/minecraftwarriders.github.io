@@ -39,7 +39,7 @@
       { key: "wiki", label: "Server Guide", desc: "Commands, plugins, and beginner help.", url: href("pages/wiki.html") },
       { key: "items", label: "Item Prices", desc: "Search buy/sell values.", url: href("pages/items.html") },
       { key: "store", label: "Cosmetic Store", desc: "Trails, titles, pets, kill effects. No P2W.", url: href("pages/store.html") },
-      { key: "coins", label: "Snowflakes", desc: "The in-game currency for cosmetics.", url: href("pages/coins.html") },
+      { key: "coins", label: "Shards", desc: "Buy Shards and ranks for cosmetics.", url: href("pages/coins.html") },
       { key: "cart", label: "Cart", desc: "Review your items and checkout.", url: href("pages/cart.html") },
     ];
     const player = [
@@ -134,7 +134,7 @@
             <a href="${href("pages/wiki.html")}">Wiki</a>
             <a href="${href("pages/items.html")}">Items</a>
             <a href="${href("pages/store.html")}">Store</a>
-            <a href="${href("pages/coins.html")}">Snowflakes</a>
+            <a href="${href("pages/coins.html")}">Shards</a>
             <a href="${href("pages/cart.html")}">Cart <span class="cart-count" data-cart-count>0</span></a>
           </nav>
         </div>
