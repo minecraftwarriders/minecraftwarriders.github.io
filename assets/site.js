@@ -10,6 +10,7 @@
   function currentKey() {
     if (page === "cart.html" || page === "pay.html") return "cart";
     if (page === "store.html" || page === "store-success.html" || page === "store-cancel.html" || page === "cosmetic.html") return "store";
+    if (page === "wardrobe.html") return "wardrobe";
     if (page === "coins.html" || page === "coin.html") return "coins";
     if (page === "items.html") return "items";
     if (page === "wiki.html") return "wiki";
@@ -38,6 +39,7 @@
       { key: "home", label: "Home", desc: "Start here and copy the server IP.", url: href("index.html") },
       { key: "wiki", label: "Server Guide", desc: "Commands, plugins, and beginner help.", url: href("pages/wiki.html") },
       { key: "items", label: "Item Prices", desc: "Search buy/sell values.", url: href("pages/items.html") },
+      { key: "wardrobe", label: "Wardrobe", desc: "See hats, armor, wings and pets on a 3D player.", url: href("pages/wardrobe.html") },
       { key: "store", label: "Cosmetic Store", desc: "Trails, titles, pets, kill effects. No P2W.", url: href("pages/store.html") },
       { key: "coins", label: "Shards", desc: "Buy Shards and ranks for cosmetics.", url: href("pages/coins.html") },
       { key: "cart", label: "Cart", desc: "Review your items and checkout.", url: href("pages/cart.html") },

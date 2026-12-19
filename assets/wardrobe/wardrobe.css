@@ -1,0 +1,406 @@
+/* Wardrobe page. Uses the shared windows, tabs, chips and buttons from world.css,
+   and the item slot, search box and rarity dot from shop.css. */
+
+#wardrobe {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  gap: 22px;
+  align-items: start;
+}
+.wd-left,
+.wd-right {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+}
+.wd-left {
+  position: sticky;
+  top: 80px;
+}
+#wardrobe h2,
+#wardrobe h3,
+#wardrobe ul {
+  margin: 0;
+  padding: 0;
+}
+#wardrobe ul {
+  list-style: none;
+}
+#wardrobe button:focus-visible {
+  outline: 2px solid var(--mc-yellow);
+  outline-offset: 2px;
+}
+#wardrobe button:disabled {
+  cursor: default;
+}
+
+/* 3D player */
+.wd-stage {
+  position: relative;
+  height: clamp(300px, calc(100vh - 440px), 520px);
+  border: 2px solid #000;
+  overflow: hidden;
+  background: #1a2233 center / cover no-repeat;
+}
+.wd-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+.wd-stage canvas:active {
+  cursor: grabbing;
+}
+.wd-tip {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  max-width: 240px;
+  padding: 8px 10px;
+  border: 2px solid #000;
+  background: #101010;
+  box-shadow: inset 2px 2px 0 #3f3f3f, inset -2px -2px 0 #000;
+  color: #fff;
+}
+.wd-tip[hidden] {
+  display: none;
+}
+.wd-tip b,
+.wd-tip span {
+  display: block;
+}
+.wd-tip b {
+  font-size: 16px;
+}
+.wd-tip span {
+  font-size: 14px;
+  color: var(--mc-muted);
+}
+.wd-msg {
+  margin: 0;
+  padding: 24px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.is-failed .wd-wearing,
+.is-failed .wd-right {
+  display: none;
+}
+
+/* details of the picked item */
+.wd-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 88px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 2px solid #000;
+  background: #101010;
+  box-shadow: inset 2px 2px 0 #373737;
+  color: var(--mc-muted);
+}
+#wardrobe .wd-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+}
+.wd-card p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+/* item pictures */
+.slot.wd-slot-lg {
+  width: 56px;
+  height: 56px;
+}
+#wardrobe .slot img {
+  display: block;
+  width: 48px;
+  height: 48px;
+}
+#wardrobe img:not([src]) {
+  visibility: hidden;
+}
+.slot.is-empty svg {
+  width: 30px;
+  height: 30px;
+}
+
+/* what the player has on */
+.wd-worn {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+}
+.wd-worn li {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+}
+.wd-worn-slot {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #222;
+  font-size: 14px;
+  cursor: pointer;
+}
+.wd-worn-slot:hover .slot,
+.wd-item:hover .slot {
+  background: #b4b4b4;
+}
+.wd-off {
+  width: 100%;
+  min-height: 30px;
+  padding: 2px 0;
+  border: 2px solid #000;
+  background: #6b6b6b;
+  box-shadow: inset 2px 2px 0 #9a9a9a, inset -2px -2px 0 #3f3f3f;
+  color: #fff;
+  font-size: 13px;
+  cursor: pointer;
+}
+.wd-off:hover {
+  background: #3d4486;
+  color: var(--mc-yellow);
+}
+.wd-off:disabled {
+  visibility: hidden;
+}
+.wd-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+.wd-actions .mc-btn {
+  padding: 8px 10px;
+  font-size: 16px;
+}
+.wd-actions .mc-btn:disabled {
+  background: #8b8b8b;
+  border-color: #000;
+  color: #3f3f3f;
+  text-shadow: none;
+  filter: none;
+}
+
+/* filter and outfit buttons */
+.wd-outfits,
+.wd-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.wd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+.wd-chip .rarity-dot {
+  margin: 0;
+}
+.wd-chip small {
+  font-size: 14px;
+  font-weight: 600;
+}
+.wd-chip:hover:not(:disabled):not(.is-active) {
+  background: #3d4486 !important;
+}
+.wd-chip:disabled {
+  background: #4a4a4a !important;
+  color: #a8a8a8 !important;
+  box-shadow: none;
+  text-shadow: none;
+}
+.wd-outfit {
+  padding-left: 6px;
+}
+
+/* tabs, search and the item list */
+.wd-tabs.mc-tabs {
+  gap: 3px;
+  margin-right: 10px;
+  overflow: visible;
+}
+.wd-tabs .mc-tab {
+  flex: 1 1 auto;
+  justify-content: center;
+  gap: 6px;
+  padding-left: 6px;
+  padding-right: 6px;
+  font-size: 16px;
+}
+.wd-tools {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.wd-tools .mc-search {
+  width: 100%;
+}
+.wd-picker .mc-pane {
+  padding: 10px;
+}
+.wd-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.wd-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  min-height: 76px;
+  padding: 8px;
+  border: 2px solid #000;
+  background: #1f1f1f;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+.wd-item:hover {
+  border-color: #fff;
+}
+.wd-item:hover b:not(.rarity-dot) {
+  color: var(--mc-yellow);
+}
+.wd-item-text {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+.wd-item-text > b {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.wd-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+  font-size: 14px;
+  color: var(--mc-muted);
+}
+.wd-kind,
+.wd-cost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.wd-kind .rarity-dot {
+  margin: 0;
+}
+.wd-cost {
+  font-size: 16px;
+  color: #fff;
+}
+.wd-cost svg {
+  width: 15px;
+  height: 15px;
+}
+.wd-state {
+  display: none;
+  flex: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+.wd-item.is-on {
+  background: var(--mc-face);
+  box-shadow: inset 2px 2px 0 #fff, inset -2px -2px 0 #555;
+  color: #222;
+}
+.wd-item.is-on .wd-state {
+  display: block;
+}
+.wd-item.is-on .wd-meta,
+.wd-item.is-on .wd-cost,
+.wd-item.is-on:hover b:not(.rarity-dot) {
+  color: #222;
+}
+.wd-none {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 28px 12px;
+  font-size: 17px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.wd-foot {
+  max-width: 640px;
+  margin: 18px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .wd-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 1230px) {
+  .wd-tabs.mc-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+}
+@media (max-width: 780px) {
+  #wardrobe {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  /* let the player stay in view above the list while you try things on */
+  .wd-left {
+    display: contents;
+  }
+  .wd-stage {
+    height: 42vh;
+    min-height: 260px;
+  }
+  .wd-item,
+  .wd-chip,
+  .wd-off {
+    min-height: 44px;
+  }
+  .wd-tabs.mc-tabs {
+    margin: 0 0 -2px;
+  }
+  .wd-worn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
+  .wd-tabs .mc-tab {
+    font-size: 15px;
+  }
+}
+@media (max-width: 780px) and (min-height: 600px) {
+  .wd-stage {
+    position: sticky;
+    top: 64px;
+    z-index: 5;
+  }
+  .wd-picker {
+    scroll-margin-top: calc(42vh + 74px);
+  }
+}

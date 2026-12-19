@@ -309,6 +309,14 @@ The site's content unit: a 64px frame tile overlapping a label card.
 ### Item slot
 - **Style:** 40px (56px large) sunken slot-grey square holding a sprite, with a Pixelify count bottom-right. Used in the cart, the cart page and the item price table.
 
+### Wardrobe
+The try-on page is built from the shared parts: tabs pick the item type, chips filter by rarity, and the window's stone pane holds the list.
+- **Item icons:** each one is drawn from the item's own 3D model into a 56px slot. They are the one exception to the 9x9 sprite rule, because they show the actual item.
+- **List row:** near-black (#1f1f1f) row, 2px outline, slot, name, then rarity and price. The worn row takes the grey face and says "Wearing"; clicking it again takes the item off.
+- **Filters:** chips show a count and are disabled, not hidden, when a tab has none.
+- **Phones:** the 3D player sticks under the top bar while the list scrolls.
+- **Editing:** tabs, filters and outfits live in `assets/wardrobe/config.js`.
+
 ### Inputs / Fields
 - **Style:** black field, 2px #a0a0a0 border, white Pixelify text, 40px tall, square.
 - **Focus:** border turns white.

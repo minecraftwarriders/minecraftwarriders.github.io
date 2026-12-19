@@ -38,6 +38,9 @@
     hat: [".........", "...kkk...", "..kcwck..", "..kccck..", "..kccck..", "..kdddk..", ".kkkkkkk.", "kccccccck", "kkkkkkkkk"],
     chat: [".kkkkkkk.", "kccccccck", "kcwcwcwck", "kccccccck", ".kkkkkkk.", "..kck....", "..kk.....", ".........", "........."],
     arrow: ["......kkk", ".....kwck", "......kck", ".....k.kk", "....k....", "...k.....", "kkk......", "kck......", "kkk......"],
+    armor: ["kkk...kkk", "kcck.kcck", "kccckccck", "kcwccccck", "kkkccckkk", "..kccck..", "..kccck..", "..kdddk..", "..kkkkk.."],
+    wings: ["k.......k", "kk.....kk", "kck...kck", "kcck.kcck", "kcwckcwck", "kccckccck", ".kck.kck.", ".kk...kk.", "........."],
+    balloon: ["..kkkk...", ".kcwcck..", ".kwccck..", ".kcccck..", ".kcccck..", "..kcck...", "...kk....", "....k....", "...k....."],
     shield: ["kkkkkkkkk", "kcccwccck", "kcccwccck", "kwwwwwwwk", "kcccwccck", ".kccwcck.", ".kccwcck.", "..kcwck..", "...kkk..."],
   };
 

@@ -1152,3 +1152,27 @@ body {
   font-weight: 500;
   letter-spacing: 0.01em;
 }
+
+/* Tablets and small laptops: tighten the menu bar so every link fits */
+@media (min-width: 781px) and (max-width: 1180px) {
+  .topbar { gap: 8px; }
+  .topbar-left { min-width: 0; flex: none; }
+  .topbar-right { min-width: 0; }
+  .topbar-left > div:last-child,
+  .home-page .topbar-left > div:last-child,
+  .art-page .topbar-left > div:last-child,
+  .topbar .search .kbd,
+  .topbar .search > .muted,
+  .topbar .avatar { display: none; }
+  .topnav { gap: 2px; flex-wrap: nowrap; }
+  .topnav a,
+  .art-page .topnav a { padding: 8px 7px; font-size: 16px; white-space: nowrap; }
+  .topbar .search { min-width: 0; width: 150px; flex: 0 1 150px; }
+  .topbar .search input { min-width: 0; width: 100%; }
+}
+@media (min-width: 781px) and (max-width: 920px) {
+  /* the items page has its own search box right below */
+  .topbar .search { display: none; }
+  .topbar .mc-btn,
+  .topbar .btn { padding-left: 9px; padding-right: 9px; }
+}
