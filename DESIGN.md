@@ -33,38 +33,38 @@ colors:
   aqua-on-face: "#0b6f7a"
 typography:
   display:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "clamp(40px, 6vw, 72px)"
     fontWeight: 700
     lineHeight: 1
     letterSpacing: "0em"
   headline:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "clamp(36px, 5vw, 60px)"
     fontWeight: 700
     lineHeight: 1
   title:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "22px"
     fontWeight: 600
     lineHeight: 1.15
   label:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "18px"
     fontWeight: 600
     lineHeight: 1.15
   numeral:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "34px"
     fontWeight: 700
     lineHeight: 1.1
   lead:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "17px"
     fontWeight: 700
     lineHeight: 1.5
   body:
-    fontFamily: "Pixelify Sans, JetBrains Mono, monospace"
+    fontFamily: "WR Digits, Pixelify Sans, JetBrains Mono, monospace"
     fontSize: "15px"
     fontWeight: 400
     lineHeight: 1.5
@@ -227,6 +227,7 @@ A game-GUI palette: grey stone faces, near-black panes, and Minecraft's saturate
 
 **Display Font:** Pixelify Sans (with JetBrains Mono, monospace)
 **Body Font:** Pixelify Sans, weight 500 (with JetBrains Mono, monospace)
+**Digits Font:** WR Digits (VT323, 0-9 only, size-adjust 125%), first in the pixel stack
 **Label/Mono Font:** JetBrains Mono, for the server IP, commands and code
 
 **Character:** A pixel face for everything the game itself would print (names, tabs, buttons, numbers) against a plain, sturdy sans for sentences. The pixel face never sets a paragraph.
@@ -242,7 +243,7 @@ A game-GUI palette: grey stone faces, near-black panes, and Minecraft's saturate
 - **Mono** (700, clamp(20px, 2.4vw, 28px)): the server IP; inline commands at 0.92em in yellow on a black chip.
 
 ### Named Rules
-**The All Pixel Rule.** Every piece of text is Pixelify Sans, as the game renders it. Only the server IP and commands use JetBrains Mono, so they can be copied exactly.
+**The All Pixel Rule.** Every piece of text is Pixelify Sans, as the game renders it, except the digits 0-9, which come from WR Digits because Pixelify draws 2 like 8 and players misread prices. Only the server IP and commands use JetBrains Mono, so they can be copied exactly.
 
 **The Hard Drop Rule.** Text shadows are Minecraft's: an offset copy with zero blur (2px on labels, 4px on display). No blurred glows.
 

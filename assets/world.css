@@ -7,6 +7,17 @@
  *   - chat colours only as state: gold buy, green done, aqua Snowflakes, red locked
  */
 
+/* Numbers only: Pixelify Sans draws 2 like 8 and 5 like S, which made prices
+   misread. VT323 digits, scaled up to match the letters around them. */
+@font-face {
+  font-family: "WR Digits";
+  src: url("https://fonts.gstatic.com/s/vt323/v18/pxiKyp0ihIEF2isfFJU.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 125%;
+  unicode-range: U+30-39;
+}
+
 :root {
   --mc-face: #c6c6c6;
   --mc-hi: #ffffff;
@@ -23,7 +34,7 @@
   --mc-blue: #2a5aa8;
   --mc-text: #f2f2f2;
   --mc-muted: #c9c9c9;
-  --pixel: "Pixelify Sans", "JetBrains Mono", monospace;
+  --pixel: "WR Digits", "Pixelify Sans", "JetBrains Mono", monospace;
   --font-sans: var(--pixel);
   --font-display: var(--pixel);
   --text: var(--mc-text);
