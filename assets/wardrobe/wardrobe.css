@@ -359,6 +359,10 @@
   }
 }
 @media (max-width: 1230px) {
+  .wd-worn {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 8px;
+  }
   .wd-tabs.mc-tabs {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -385,10 +389,6 @@
   }
   .wd-tabs.mc-tabs {
     margin: 0 0 -2px;
-  }
-  .wd-worn {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 8px;
   }
   .wd-tabs .mc-tab {
     font-size: 15px;
