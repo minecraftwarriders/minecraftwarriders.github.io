@@ -1,22 +1,55 @@
 /* Wardrobe page. Uses the shared windows, tabs, chips and buttons from world.css,
    and the item slot, search box and rarity dot from shop.css. */
 
+/* The page fills the window exactly. The player and the Wearing box stay put;
+   only the item list (.wd-scroll) scrolls. */
+.wardrobe-page .mc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: calc(100vh - 64px);
+  height: calc(100dvh - 64px);
+  min-height: 560px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.wardrobe-page .page-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 18px;
+  margin: 0;
+  font-size: 40px;
+}
+.wardrobe-page .page-title span {
+  margin: 0;
+  max-width: none;
+  font-size: 15px;
+}
 #wardrobe {
+  flex: 1;
+  min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
-  gap: 22px;
-  align-items: start;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
 }
 .wd-left,
-.wd-right {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 14px;
+.wd-picker {
+  display: flex;
+  flex-direction: column;
   min-width: 0;
+  min-height: 0;
 }
 .wd-left {
-  position: sticky;
-  top: 80px;
+  gap: 12px;
+}
+#wdPanel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 #wardrobe h2,
 #wardrobe h3,
@@ -38,7 +71,8 @@
 /* 3D player */
 .wd-stage {
   position: relative;
-  height: clamp(300px, calc(100vh - 440px), 520px);
+  flex: 1;
+  min-height: 0;
   border: 2px solid #000;
   overflow: hidden;
   background: #1a2233 center / cover no-repeat;
@@ -86,7 +120,7 @@
   line-height: 1.5;
 }
 .is-failed .wd-wearing,
-.is-failed .wd-right {
+.is-failed .wd-picker {
   display: none;
 }
 
@@ -95,9 +129,10 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 88px;
-  margin-bottom: 10px;
-  padding: 10px 12px;
+  height: 84px;
+  margin-bottom: 8px;
+  padding: 8px 12px;
+  overflow: hidden;
   border: 2px solid #000;
   background: #101010;
   box-shadow: inset 2px 2px 0 #373737;
@@ -122,8 +157,9 @@
 }
 #wardrobe .slot img {
   display: block;
-  width: 48px;
-  height: 48px;
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
 }
 #wardrobe img:not([src]) {
   visibility: hidden;
@@ -178,26 +214,21 @@
 .wd-off:disabled {
   visibility: hidden;
 }
-.wd-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 10px;
+.wd-clear {
+  width: auto;
+  padding: 2px 10px;
 }
-.wd-actions .mc-btn {
-  padding: 8px 10px;
-  font-size: 16px;
+.wd-wearing .mc-window-title {
+  align-items: center;
+  margin-bottom: 8px;
 }
-.wd-actions .mc-btn:disabled {
-  background: #8b8b8b;
-  border-color: #000;
-  color: #3f3f3f;
-  text-shadow: none;
-  filter: none;
+.wd-worn .slot.wd-slot-lg {
+  width: min(56px, 100%);
+  height: auto;
+  aspect-ratio: 1;
 }
 
-/* filter and outfit buttons */
-.wd-outfits,
+/* filter buttons */
 .wd-filters {
   display: flex;
   flex-wrap: wrap;
@@ -227,8 +258,9 @@
   box-shadow: none;
   text-shadow: none;
 }
-.wd-outfit {
-  padding-left: 6px;
+.wd-filters[hidden],
+.wd-select {
+  display: none;
 }
 
 /* tabs, search and the item list */
@@ -247,14 +279,24 @@
 }
 .wd-tools {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 280px);
+  align-items: center;
   gap: 10px;
-  margin-bottom: 10px;
+}
+.wd-tools .mc-window-title {
+  justify-content: flex-start;
+  margin: 0 4px;
 }
 .wd-tools .mc-search {
   width: 100%;
 }
-.wd-picker .mc-pane {
+.wd-scroll.mc-pane {
+  flex: 1;
+  min-height: 0;
   padding: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #c6c6c6 #1f1f1f;
 }
 .wd-list {
   display: grid;
@@ -347,60 +389,224 @@
   overflow-wrap: anywhere;
 }
 .wd-foot {
-  max-width: 640px;
-  margin: 18px 0 0;
-  font-size: 15px;
+  margin: 14px 4px 4px;
+  font-size: 14px;
   line-height: 1.5;
+  text-shadow: 1px 1px 0 #000;
+}
+.wd-item:disabled {
+  opacity: 0.55;
 }
 
 @media (max-width: 1100px) {
+  #wardrobe {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 14px;
+  }
   .wd-list {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-@media (max-width: 1230px) {
-  .wd-worn {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px 8px;
-  }
   .wd-tabs.mc-tabs {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    row-gap: 0;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .wd-tabs .mc-tab {
+    padding: 4px 2px 6px;
+    font-size: 15px;
+  }
+  .wd-chip {
+    min-height: 36px;
+    padding: 2px 8px;
+  }
+  .wd-filters {
+    gap: 6px;
   }
 }
 @media (max-width: 780px) {
+  .wardrobe-page .mc-page {
+    gap: 8px;
+    min-height: 500px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .wardrobe-page .page-title {
+    font-size: 30px;
+  }
+  .wardrobe-page .page-title span {
+    display: none;
+  }
   #wardrobe {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-  /* let the player stay in view above the list while you try things on */
+  /* like the inventory screen: the player with the slots beside them */
   .wd-left {
-    display: contents;
+    flex: none;
+    flex-direction: row;
+    gap: 8px;
   }
-  .wd-stage {
-    height: 42vh;
-    min-height: 260px;
+  .wd-wearing {
+    flex: none;
+    width: 150px;
+    padding: 6px 8px 8px;
   }
-  .wd-item,
-  .wd-chip,
+  .wd-wearing .mc-window-title {
+    margin: 0 0 4px;
+    font-size: 17px;
+  }
+  .wd-card,
+  .wd-clear,
+  .wd-worn-slot > span:last-child {
+    display: none;
+  }
+  .wd-worn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 8px;
+  }
+  .wd-worn .slot.wd-slot-lg {
+    width: 46px;
+  }
   .wd-off {
-    min-height: 44px;
+    min-height: 28px;
+  }
+  .wd-picker {
+    flex: 1;
   }
   .wd-tabs.mc-tabs {
+    grid-template-columns: repeat(7, auto);
+    gap: 2px;
     margin: 0 0 -2px;
   }
   .wd-tabs .mc-tab {
-    font-size: 15px;
+    flex-direction: column;
+    gap: 2px;
+    min-height: 48px;
+    padding: 5px 0 4px;
+    font-size: 12px;
+    text-shadow: none;
+  }
+  #wdPanel {
+    gap: 8px;
+    padding: 8px;
+  }
+  .wd-tools {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+  }
+  .wd-tools .mc-window-title,
+  .wd-filters {
+    display: none;
+  }
+  .wd-select:not([hidden]) {
+    display: block;
+  }
+  .wd-select[hidden] + .mc-search {
+    grid-column: 1 / -1;
+  }
+  .wd-scroll.mc-pane {
+    padding: 6px;
+  }
+  .wd-list {
+    gap: 6px;
+  }
+  .wd-item {
+    min-height: 60px;
+    padding: 5px 8px;
+  }
+  .wd-item .slot.wd-slot-lg {
+    width: 46px;
+    height: 46px;
   }
 }
-@media (max-width: 780px) and (min-height: 600px) {
-  .wd-stage {
-    position: sticky;
-    top: 64px;
-    z-index: 5;
+@media (max-height: 620px) and (min-width: 640px) {
+  /* Short windows, and phones on their side: stack nothing. The player keeps
+     the left column with the Wearing box beside it, and the item list keeps
+     the rest, so there is still a real list to scroll. */
+  .wardrobe-page .mc-page {
+    min-height: 0;
+    gap: 8px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
-  .wd-picker {
-    scroll-margin-top: calc(42vh + 74px);
+  #wardrobe {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 10px;
+  }
+  .wd-left {
+    flex-direction: row;
+    gap: 6px;
+  }
+  .wd-wearing {
+    flex: none;
+    width: 128px;
+    padding: 5px 6px 6px;
+  }
+  .wd-wearing .mc-window-title {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+  .wd-card,
+  .wd-clear,
+  .wd-worn-slot > span:last-child {
+    display: none;
+  }
+  .wd-worn {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 6px;
+  }
+  .wd-worn .slot.wd-slot-lg {
+    width: min(42px, 100%);
+  }
+  .wd-off {
+    min-height: 24px;
+  }
+  .wd-tabs.mc-tabs {
+    gap: 2px;
+    margin: 0 0 -2px;
+  }
+  .wd-tabs .mc-tab {
+    flex-direction: column;
+    gap: 2px;
+    min-height: 44px;
+    padding: 4px 0 3px;
+    font-size: 12px;
+    text-shadow: none;
+  }
+  .wd-tools .mc-window-title,
+  .wd-filters {
+    display: none;
+  }
+  .wd-select:not([hidden]) {
+    display: block;
+  }
+  #wdPanel {
+    gap: 6px;
+    padding: 8px;
+  }
+  .wd-scroll.mc-pane {
+    padding: 6px;
+  }
+  .wd-item {
+    min-height: 52px;
+    padding: 4px 8px;
+  }
+  .wd-item .slot.wd-slot-lg {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 780px) and (max-height: 740px) {
+  /* short phones: the list needs the room more than the heading does */
+  .wardrobe-page .page-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

@@ -14,16 +14,16 @@
     <link rel="stylesheet" href="../assets/mobile.css" media="(max-width: 780px)">
     <link rel="stylesheet" href="../assets/world.css?v=20261222" />
     <link rel="stylesheet" href="../assets/shop.css?v=20261220" />
-    <link rel="stylesheet" href="../assets/wardrobe/wardrobe.css?v=7">
+    <link rel="stylesheet" href="../assets/wardrobe/wardrobe.css?v=9">
     <script src="../assets/utils.js?v=7"></script>
     <script src="../assets/site.js?v=20261222" defer></script>
     <script src="../assets/world.js?v=20261222" defer></script>
     <script src="../assets/wardrobe/three.min.js" defer></script>
-    <script src="../assets/wardrobe/config.js?v=8" defer></script>
-    <script src="../assets/wardrobe/wardrobe-ui.js?v=4" defer></script>
+    <script src="../assets/wardrobe/config.js?v=9" defer></script>
+    <script src="../assets/wardrobe/wardrobe-ui.js?v=5" defer></script>
     <script src="../assets/wardrobe/wardrobe.js?v=8" defer></script>
 </head>
-<body class="art-page">
+<body class="art-page wardrobe-page">
     <div class="app">
       <header class="topbar">
         <div class="topbar-left"><div class="badge" aria-hidden="true">WR</div><div style="font-weight:800;">War Riders</div></div>
@@ -39,39 +39,32 @@
         <div class="topbar-right"><div class="avatar" aria-hidden="true"></div></div>
       </header>
       <main class="mc-page">
-        <h1 class="page-title">Wardrobe <span>Try on hats, armor, wings, props, pets and gadgets in 3D. Drag the player to turn them. Unlock what you like in-game with <code class="mc-cmd">/cosmetics</code>.</span></h1>
+        <h1 class="page-title">Wardrobe <span>Try things on in 3D. Drag the player to turn them. Unlock what you like in-game with <code class="mc-cmd">/cosmetics</code>.</span></h1>
         <section id="wardrobe" data-base="../assets/wardrobe/" aria-label="3D wardrobe">
           <div class="wd-left">
             <div class="wd-stage" style="background-image:url(../assets/wardrobe/village.jpg)"><div class="wd-tip" hidden></div></div>
             <section class="mc-window wd-wearing" aria-labelledby="wdWearing">
-              <div class="mc-window-title"><h2 id="wdWearing">Wearing</h2></div>
+              <div class="mc-window-title"><h2 id="wdWearing">Wearing</h2><button type="button" class="wd-off wd-clear" data-clear disabled>Take everything off</button></div>
               <div class="wd-card" aria-live="polite"><p>Loading the wardrobe...</p></div>
               <ul class="wd-worn"></ul>
-              <div class="wd-actions">
-                <button type="button" class="mc-btn" data-random>Random outfit</button>
-                <button type="button" class="mc-btn" data-clear disabled>Take everything off</button>
+            </section>
+          </div>
+          <div class="wd-picker">
+            <div class="mc-tabs wd-tabs" role="tablist" aria-label="Item type"></div>
+            <section class="mc-window" id="wdPanel" role="tabpanel" aria-labelledby="wdTitle">
+              <div class="wd-tools">
+                <div class="mc-window-title"><h2 id="wdTitle">Items</h2><small id="wdCount" aria-live="polite"></small></div>
+                <select class="mc-select wd-select" aria-label="Filter by rarity"></select>
+                <input type="search" id="wdSearch" class="mc-search" placeholder="Search all items" aria-label="Search all items" autocomplete="off" />
+              </div>
+              <div class="wd-filters" role="group" aria-label="Filter by rarity"></div>
+              <div class="mc-pane wd-scroll" data-tile="stone">
+                <ul class="wd-list"></ul>
+                <p class="wd-foot">Unlock items in-game with <code class="mc-cmd">/cosmetics</code>. They show in the hub and games lobbies, and need the War Riders resource pack (say yes when you join). They never give an advantage.</p>
               </div>
             </section>
           </div>
-          <div class="wd-right">
-            <section class="mc-window" aria-labelledby="wdOutfits">
-              <div class="mc-window-title"><h2 id="wdOutfits">Outfits</h2></div>
-              <div class="wd-outfits"></div>
-            </section>
-            <div class="wd-picker">
-              <div class="mc-tabs wd-tabs" role="tablist" aria-label="Item type"></div>
-              <section class="mc-window" id="wdPanel" role="tabpanel" aria-labelledby="wdTitle">
-                <div class="mc-window-title"><h2 id="wdTitle">Items</h2><small id="wdCount" aria-live="polite"></small></div>
-                <div class="wd-tools">
-                  <input type="search" id="wdSearch" class="mc-search" placeholder="Search all items" aria-label="Search all items" autocomplete="off" />
-                  <div class="wd-filters" role="group" aria-label="Filter by rarity"></div>
-                </div>
-                <div class="mc-pane" data-tile="stone"><ul class="wd-list"></ul></div>
-              </section>
-            </div>
-          </div>
         </section>
-        <p class="muted wd-foot">Cosmetics show in the hub and games lobbies, and need the War Riders resource pack (say yes when you join). They never give an advantage.</p>
       </main>
     </div>
 </body>

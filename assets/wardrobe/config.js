@@ -31,8 +31,8 @@ window.WARDROBE_CONFIG = {
     { id: "rank", label: "Ranks", color: "#ff5555" },
   ],
 
-  // Ready-made outfits. Leave a slot out to keep it empty.
-  // "icon" is the item shown on the button. The first outfit is worn on load.
+  // Ready-made outfits, on the Outfits tab. Leave a slot out to keep it empty.
+  // "icon" is the item shown as its picture. The first outfit is worn on load.
   outfits: [
     { name: "Warlord", icon: "rk_warlord_hat", hat: "rk_warlord_hat", armor: "rk_warlord_armor", wings: "rk_warlord_cape", prop: "prop_warbanner", pet: "pet_minidragon" },
     { name: "Dragon", icon: "hat_dragon", hat: "hat_dragon", armor: "armor_dragon", wings: "wings_dragon", prop: "prop_arcanestaff", pet: "pet_ghost" },

@@ -6,6 +6,7 @@
   const root = document.getElementById("wardrobe");
   if (!root) return;
   const { slots: SLOTS, filters: FILTERS, outfits: OUTFITS } = window.WARDROBE_CONFIG;
+  const TABS = [...SLOTS, { id: "outfits", label: "Outfits", sprite: "star" }];
   const $ = (s) => root.querySelector(s);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const sprite = (name, color) => (window.WR ? window.WR.sprite(name, color) : "");
@@ -76,7 +77,6 @@
       </li>`;
     }).join("");
     fillIcons($(".wd-worn"));
-    $("[data-clear]").disabled = !SLOTS.some((s) => W.worn[s.id]);
   }
 
   /* ---------- list, tabs and filters ---------- */
@@ -88,9 +88,25 @@
     return items.map((d, i) => [d, i]).sort((a, b) => order(a[0]) - order(b[0]) || a[1] - b[1]).map(([d]) => d);
   };
 
+  const itemRow = (d, searching) => `<li><button type="button" class="wd-item" data-item="${esc(d.id)}">
+      ${iconBox(d, "wd-slot-lg")}
+      <span class="wd-item-text"><b>${esc(d.name)}</b><span class="wd-meta">${searching ? `<span>${esc(slotOf(d.slot).label)}</span>` : ""}${kind(d)}${price(d)}</span></span>
+      <span class="wd-state" aria-hidden="true">Wearing</span>
+    </button></li>`;
+  const outfitRow = (o, i) => `<li><button type="button" class="wd-item" data-outfit="${i}">
+      ${iconBox(W.byId[o.icon], "wd-slot-lg")}
+      <span class="wd-item-text"><b>${esc(o.name)}</b><span class="wd-meta">${SLOTS.filter((s) => o[s.id]).length} items</span></span>
+      <span class="wd-state" aria-hidden="true">Wearing</span>
+    </button></li>`;
+  const actionRow = (attr, icon, name, note) => `<li><button type="button" class="wd-item" ${attr}>
+      <span class="slot wd-slot-lg" aria-hidden="true">${icon}</span>
+      <span class="wd-item-text"><b>${name}</b><span class="wd-meta">${note}</span></span>
+    </button></li>`;
+
   function drawList() {
     const searching = !!view.query.trim();
-    const all = pool();
+    const outfits = view.slot === "outfits" && !searching;
+    const all = outfits ? [] : pool();
     const count = (id) => (id === "all" ? all.length : all.filter((d) => filterOf(d) === id).length);
     if (!count(view.filter)) view.filter = "all";
     const items = view.filter === "all" ? all : all.filter((d) => filterOf(d) === view.filter);
@@ -109,23 +125,36 @@
       b.disabled = !n;
       b.querySelector("small").textContent = n;
     });
+    $(".wd-select").innerHTML = [{ id: "all", label: "All" }, ...FILTERS]
+      .map((f) => `<option value="${esc(f.id)}" ${count(f.id) ? "" : "disabled"} ${f.id === view.filter ? "selected" : ""}>${esc(f.label)} (${count(f.id)})</option>`)
+      .join("");
+    $(".wd-filters").hidden = outfits;
+    $(".wd-select").hidden = outfits;
 
-    $("#wdTitle").textContent = searching ? "Search results" : slotOf(view.slot).label;
-    $("#wdCount").textContent = `${items.length} ${items.length === 1 ? "item" : "items"}`;
+    const n = outfits ? OUTFITS.length : items.length;
+    $("#wdTitle").textContent = searching ? "Search results" : TABS.find((t) => t.id === view.slot).label;
+    $("#wdCount").textContent = `${n} ${outfits ? "outfit" : "item"}${n === 1 ? "" : "s"}`;
     $("#wdPanel").setAttribute("aria-labelledby", searching ? "wdTitle" : `wdTab-${view.slot}`);
-    $(".wd-list").innerHTML = items.length
-      ? items
-          .map(
-            (d) => `<li><button type="button" class="wd-item" data-item="${esc(d.id)}">
-              ${iconBox(d, "wd-slot-lg")}
-              <span class="wd-item-text"><b>${esc(d.name)}</b><span class="wd-meta">${searching ? `<span>${esc(slotOf(d.slot).label)}</span>` : ""}${kind(d)}${price(d)}</span></span>
-              <span class="wd-state" aria-hidden="true">Wearing</span>
-            </button></li>`
-          )
-          .join("")
-      : `<li class="wd-none">Nothing matches "${esc(view.query.trim())}". <button type="button" class="mc-btn" data-reset>Clear search</button></li>`;
+    $(".wd-list").innerHTML = outfits
+      ? OUTFITS.map(outfitRow).join("") +
+        actionRow("data-random", sprite("star", "#ffd84a"), "Random outfit", "One of everything") +
+        actionRow("data-clear", sprite("hat", "#5c5c5c"), "Nothing", "Take everything off")
+      : items.length
+        ? items.map((d) => itemRow(d, searching)).join("")
+        : `<li class="wd-none">Nothing matches "${esc(view.query.trim())}". <button type="button" class="mc-btn" data-reset>Clear search</button></li>`;
+    $(".wd-scroll").scrollTop = 0;
     fillIcons($(".wd-list"));
     markWorn();
+  }
+
+  // Bring the worn item into view by moving only the list, never the page.
+  function revealWorn() {
+    const box = $(".wd-scroll");
+    const row = box.querySelector(".is-on");
+    if (!row) return;
+    const b = box.getBoundingClientRect();
+    const r = row.getBoundingClientRect();
+    if (r.top < b.top || r.bottom > b.bottom) box.scrollTop += r.top - b.top - (b.height - r.height) / 2;
   }
 
   function markWorn() {
@@ -137,9 +166,10 @@
     root.querySelectorAll("[data-outfit]").forEach((b) => {
       const o = OUTFITS[b.dataset.outfit];
       const on = SLOTS.every((s) => (W.worn[s.id] || null) === (o[s.id] || null));
-      b.classList.toggle("is-active", on);
+      b.classList.toggle("is-on", on);
       b.setAttribute("aria-pressed", on);
     });
+    root.querySelectorAll("[data-clear]").forEach((b) => (b.disabled = !SLOTS.some((s) => W.worn[s.id])));
   }
 
   function openSlot(id) {
@@ -151,12 +181,8 @@
 
   /* ---------- build once ---------- */
   function build() {
-    $(".wd-outfits").innerHTML = OUTFITS.map(
-      (o, i) => `<button type="button" class="chip wd-chip wd-outfit" data-outfit="${i}"><img data-icon="${esc(o.icon)}" alt="" width="32" height="32" />${esc(o.name)}</button>`
-    ).join("");
-    fillIcons($(".wd-outfits"));
-    $(".wd-tabs").innerHTML = SLOTS.map(
-      (s) => `<button type="button" role="tab" class="mc-tab" id="wdTab-${s.id}" data-slot="${s.id}" aria-controls="wdPanel">${sprite(s.sprite, "#55ffff")}${esc(s.label)}<small>${W.items.filter((d) => d.slot === s.id).length}</small></button>`
+    $(".wd-tabs").innerHTML = TABS.map(
+      (t) => `<button type="button" role="tab" class="mc-tab" id="wdTab-${t.id}" data-slot="${t.id}" aria-controls="wdPanel">${sprite(t.sprite, "#55ffff")}<span>${esc(t.label)}</span></button>`
     ).join("");
     $(".wd-filters").innerHTML = [{ id: "all", label: "All" }, ...FILTERS]
       .map((f) => `<button type="button" class="chip wd-chip" data-filter="${esc(f.id)}">${f.color ? `<b class="rarity-dot" style="--rar:${f.color}"></b>` : ""}${esc(f.label)} <small></small></button>`)
@@ -180,7 +206,7 @@
       openSlot(d.edit);
       show(item || null);
       W.look(slotOf(d.edit).view);
-      $(".wd-picker").scrollIntoView({ block: "nearest" });
+      revealWorn();
     } else if (d.off) {
       takeOff(d.off);
       root.querySelector(`[data-edit="${d.off}"]`).focus({ preventScroll: true });
@@ -204,12 +230,16 @@
     }
   });
   $(".wd-tabs").addEventListener("keydown", (e) => {
-    const i = SLOTS.findIndex((s) => s.id === view.slot);
-    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: SLOTS.length - 1 }[e.key];
+    const i = TABS.findIndex((t) => t.id === view.slot);
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: TABS.length - 1 }[e.key];
     if (to === undefined) return;
     e.preventDefault();
-    openSlot(SLOTS[(to + SLOTS.length) % SLOTS.length].id);
+    openSlot(TABS[(to + TABS.length) % TABS.length].id);
     $(`#wdTab-${view.slot}`).focus();
+  });
+  $(".wd-select").addEventListener("change", (e) => {
+    view.filter = e.target.value;
+    drawList();
   });
   $("#wdSearch").addEventListener("input", (e) => {
     view.query = e.target.value;
@@ -230,7 +260,10 @@
     });
   });
   root.addEventListener("wd:pick", (e) => {
-    if (e.detail) openSlot(e.detail.slot);
+    if (e.detail) {
+      openSlot(e.detail.slot);
+      revealWorn();
+    }
     show(e.detail);
   });
   root.addEventListener("wd:ready", () => {
